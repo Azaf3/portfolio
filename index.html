@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238BDC2E'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%230F1A04' text-anchor='middle'%3EIA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,10 +23,10 @@
 <style>
 :root{
   --bg:#FFFFFF;
-  --bg-alt:#F5F6F8;
-  --text:#14171F;
-  --muted:#5A6273;
-  --line:#E3E6EC;
+  --bg-alt:#F5F5F5;
+  --text:#161616;
+  --muted:#5E5E5E;
+  --line:#E4E4E4;
   --accent:#3F7A0C;
   --accent-soft:#EEF8DF;
   --brand:#8BDC2E;
@@ -37,8 +37,8 @@
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#0F1218; --bg-alt:#151A22; --text:#E9ECF2; --muted:#9AA3B5; --line:#262D3A;
-    --accent:#9BE33F; --accent-soft:#1A2A0C; --brand:#8BDC2E; --on-brand:#0F1A04; --ok:#9BE33F;
+    --bg:#141414; --bg-alt:#1C1C1C; --text:#EDEDED; --muted:#A6A6A6; --line:#2C2C2C;
+    --accent:#9BE33F; --accent-soft:#1F2A14; --brand:#8BDC2E; --on-brand:#0F1A04; --ok:#9BE33F;
     --shadow:0 18px 40px -24px rgba(0,0,0,0.8);
   }
 }
@@ -103,7 +103,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
 .bar i{width:9px; height:9px; border-radius:50%; background:var(--line);}
 .bar span{margin-left:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .browser > img{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top;}
-.phone{position:absolute; right:-18px; bottom:0; width:28%; max-width:165px; padding:6px; border-radius:22px; background:var(--text); box-shadow:var(--shadow);}
+.phone{position:absolute; right:-18px; bottom:0; width:28%; max-width:165px; padding:6px; border-radius:22px; background:#0A0A0A; border:1px solid var(--line); box-shadow:var(--shadow);}
 .phone img{border-radius:16px;}
 .project.flip .phone{right:auto; left:-18px;}
 .tag{display:inline-block; font-size:13.5px; font-weight:600; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:6px;}
@@ -156,7 +156,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
 .foot a{color:var(--muted);}
 
 /* Galeria */
-.lb{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; background:rgba(10,12,16,0.92); opacity:0; visibility:hidden; transition:opacity 0.25s, visibility 0.25s;}
+.lb{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; background:rgba(12,12,12,0.94); opacity:0; visibility:hidden; transition:opacity 0.25s, visibility 0.25s;}
 .lb.open{opacity:1; visibility:visible;}
 .lb-figure{display:flex; flex-direction:column; align-items:center; gap:14px; max-width:92vw;}
 .lb-img{max-width:min(92vw, 1400px); max-height:80vh; width:auto; border-radius:10px; transition:opacity 0.2s;}
