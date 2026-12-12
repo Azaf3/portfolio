@@ -225,7 +225,8 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
   .float small{display:none;}
 }
 @media (prefers-reduced-motion:reduce){
-  .track, .float{animation:none !important;}
+  .track{animation-duration:80s !important;}
+  .float{animation-duration:10s !important;}
 }
 
 @media (max-width:960px){
@@ -254,7 +255,6 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
-  *{transition:none !important;}
 }
 
 /* ---------- Vento verde de fundo ---------- */
@@ -523,6 +523,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
     const cw = document.getElementById('wind'), cl = document.getElementById('leaves');
     const wx = cw.getContext('2d'), lx = cl.getContext('2d');
     let w = 0, h = 0, dpr = 1, parts = [], leaves = [], t = 0, raf = 0;
+    const K = still ? 0.45 : 1;
     const BG = '20,20,20';
     function size(){
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -550,8 +551,8 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
       return Math.sin(x * 0.0026 + t * 0.005) * Math.cos(y * 0.003 - t * 0.004) * 0.75 + Math.sin(y * 0.004 + t * 0.003) * 0.25 - 0.06;
     }
     function frame(){
-      t++;
-      const gust = 1 + 0.6 * Math.max(0, Math.sin(t * 0.006));
+      t += K;
+      const gust = (1 + 0.6 * Math.max(0, Math.sin(t * 0.006))) * K;
       wx.fillStyle = 'rgba(' + BG + ',0.075)'; wx.fillRect(0, 0, w, h);
       wx.lineCap = 'round';
       for(const p of parts){
@@ -567,7 +568,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
       for(const l of leaves){
         const a = angle(l.x, l.y);
         l.x += Math.cos(a) * l.v * gust * 1.6 + 0.2; l.y += Math.sin(a) * l.v + Math.sin(t * 0.02 + l.sway) * 0.35;
-        l.r += l.vr * gust;
+        l.r += l.vr * gust; l.y += 0;
         if(l.x > w + 40 || l.y > h + 40 || l.y < -40) Object.assign(l, leaf(false));
         lx.save(); lx.translate(l.x, l.y); lx.rotate(l.r); lx.globalAlpha = 0.55;
         lx.fillStyle = l.c; lx.beginPath();
@@ -578,9 +579,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
       raf = requestAnimationFrame(frame);
     }
     size();
-    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); if(still) for(let i = 0; i < 90; i++) frameOnce(); }, 150); });
-    function frameOnce(){ const r = requestAnimationFrame; window.requestAnimationFrame = () => 0; frame(); window.requestAnimationFrame = r; }
-    if(still){ for(let i = 0; i < 90; i++) frameOnce(); return; }
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 150); });
     document.addEventListener('visibilitychange', () => {
       if(document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(frame);
     });
