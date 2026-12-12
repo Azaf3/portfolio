@@ -257,9 +257,18 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
   *{transition:none !important;}
 }
 
+/* ---------- Vento verde de fundo ---------- */
+#wind, #leaves{position:fixed; inset:0; width:100%; height:100%; pointer-events:none;}
+#wind{z-index:-3; opacity:0.85;}
+#leaves{z-index:-2;}
+.section.alt{background:radial-gradient(ellipse 50% 40% at 100% 0%, rgba(139,220,46,0.06), transparent 70%), rgba(30,30,30,0.55);}
+.hero::before{z-index:-1;}
+
 </style>
 </head>
 <body>
+<canvas id="wind" aria-hidden="true"></canvas>
+<canvas id="leaves" aria-hidden="true"></canvas>
 <a class="skip" href="#projetos">Pular para os projetos</a>
 
 <nav class="nav" aria-label="Navegação principal">
@@ -508,6 +517,76 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
 </div>
 
 <script>
+  // Vento verde: rajadas que seguem um campo de fluxo e folhas levadas pelo vento
+  (function(){
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cw = document.getElementById('wind'), cl = document.getElementById('leaves');
+    const wx = cw.getContext('2d'), lx = cl.getContext('2d');
+    let w = 0, h = 0, dpr = 1, parts = [], leaves = [], t = 0, raf = 0;
+    const BG = '20,20,20';
+    function size(){
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      [cw, cl].forEach(c => { c.width = w * dpr; c.height = h * dpr; });
+      wx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      wx.fillStyle = 'rgb(' + BG + ')'; wx.fillRect(0, 0, w, h);
+      const n = Math.round(Math.min(220, w * h / (w < 700 ? 9000 : 7000)));
+      parts = Array.from({length: n}, () => spawn(true));
+      const nl = w < 700 ? 7 : 14;
+      leaves = Array.from({length: nl}, () => leaf(true));
+    }
+    function spawn(anywhere){
+      return { x: anywhere ? Math.random() * w : -10 - Math.random() * 80, y: Math.random() * h,
+        v: 0.9 + Math.random() * 1.7, life: 120 + Math.random() * 260,
+        a: 0.12 + Math.random() * 0.3, bright: Math.random() < 0.12 };
+    }
+    function leaf(anywhere){
+      return { x: anywhere ? Math.random() * w : -30, y: Math.random() * h * 0.9,
+        s: 6 + Math.random() * 7, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.04,
+        v: 0.6 + Math.random() * 1.1, sway: Math.random() * 6.28,
+        c: ['#8BDC2E', '#6FBF22', '#A8EB5A', '#4E9A1A'][Math.floor(Math.random() * 4)] };
+    }
+    function angle(x, y){
+      return Math.sin(x * 0.0026 + t * 0.005) * Math.cos(y * 0.003 - t * 0.004) * 0.75 + Math.sin(y * 0.004 + t * 0.003) * 0.25 - 0.06;
+    }
+    function frame(){
+      t++;
+      const gust = 1 + 0.6 * Math.max(0, Math.sin(t * 0.006));
+      wx.fillStyle = 'rgba(' + BG + ',0.075)'; wx.fillRect(0, 0, w, h);
+      wx.lineCap = 'round';
+      for(const p of parts){
+        const a = angle(p.x, p.y), sp = p.v * gust;
+        const nx = p.x + Math.cos(a) * sp * 2.2, ny = p.y + Math.sin(a) * sp * 2.2;
+        wx.strokeStyle = p.bright ? 'rgba(200,255,140,' + (p.a * 0.9) + ')' : 'rgba(139,220,46,' + p.a + ')';
+        wx.lineWidth = p.bright ? 1.6 : 1.1;
+        wx.beginPath(); wx.moveTo(p.x, p.y); wx.lineTo(nx, ny); wx.stroke();
+        p.x = nx; p.y = ny; p.life--;
+        if(p.x > w + 20 || p.y < -20 || p.y > h + 20 || p.life < 0) Object.assign(p, spawn(Math.random() < 0.5));
+      }
+      lx.clearRect(0, 0, w, h);
+      for(const l of leaves){
+        const a = angle(l.x, l.y);
+        l.x += Math.cos(a) * l.v * gust * 1.6 + 0.2; l.y += Math.sin(a) * l.v + Math.sin(t * 0.02 + l.sway) * 0.35;
+        l.r += l.vr * gust;
+        if(l.x > w + 40 || l.y > h + 40 || l.y < -40) Object.assign(l, leaf(false));
+        lx.save(); lx.translate(l.x, l.y); lx.rotate(l.r); lx.globalAlpha = 0.55;
+        lx.fillStyle = l.c; lx.beginPath();
+        lx.moveTo(-l.s, 0); lx.quadraticCurveTo(0, -l.s * 0.55, l.s, 0); lx.quadraticCurveTo(0, l.s * 0.55, -l.s, 0); lx.fill();
+        lx.strokeStyle = 'rgba(20,20,20,0.5)'; lx.lineWidth = 0.8; lx.beginPath(); lx.moveTo(-l.s * 0.8, 0); lx.lineTo(l.s * 0.8, 0); lx.stroke();
+        lx.restore();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    size();
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); if(still) for(let i = 0; i < 90; i++) frameOnce(); }, 150); });
+    function frameOnce(){ const r = requestAnimationFrame; window.requestAnimationFrame = () => 0; frame(); window.requestAnimationFrame = r; }
+    if(still){ for(let i = 0; i < 90; i++) frameOnce(); return; }
+    document.addEventListener('visibilitychange', () => {
+      if(document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(frame);
+    });
+    raf = requestAnimationFrame(frame);
+  })();
+
   // Galeria: as imagens de cada projeto abrem no próprio site, com setas pra passar
   (function(){
     const lb = document.getElementById('lb');
