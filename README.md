@@ -16,11 +16,11 @@ Meu portfólio: sites, sistemas e apps que estão em uso de verdade, com o probl
 
 Mais projetos, em cards com print de cada um:
 
-- **O Púlpito em Ruínas:** site de lançamento de livro com pedido por Pix e painel do autor
 - **Igreja Cristã Esperança:** app de cuidado pastoral (React, TypeScript, Supabase, PWA)
 - **Primeiro Deploy:** plataforma de ensino de programação com exercícios corrigidos automaticamente
 - **Quem tá no forninho?:** site do chá revelação com painel dos organizadores
 - **Caderno de Preços:** comparador de preços entre supermercados
+- **O Púlpito em Ruínas:** site de lançamento de livro com pedido por Pix e painel do autor
 - **Explicaí:** estudo de programação com correção feita por IA
 
 ## Stack
