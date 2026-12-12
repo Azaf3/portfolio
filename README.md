@@ -25,4 +25,4 @@ Mais projetos, em cards com print de cada um:
 
 ## Stack
 
-HTML, CSS e JavaScript puro num arquivo só, sem framework e sem build. Visual de ficção científica: cada projeto é um planeta num mapa de órbitas no topo da página, que leva direto até ele. Os prints dos projetos ficam na pasta `img/`. Publicado no GitHub Pages, com imagem de prévia (Open Graph) pra quando o link é compartilhado.
+HTML, CSS e JavaScript puro num arquivo só, sem framework e sem build. Visual de fantasia sombria em preto, cinza e vermelho: tempestade com relâmpagos no topo e um selo mágico em que cada marca é um projeto e leva direto até ele. Os prints dos projetos ficam na pasta `img/`. Publicado no GitHub Pages, com imagem de prévia (Open Graph) pra quando o link é compartilhado.
