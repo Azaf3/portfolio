@@ -25,4 +25,4 @@ Mais projetos, em cards com print de cada um:
 
 ## Stack
 
-HTML, CSS e JavaScript puro num arquivo só, sem framework e sem build. Visual limpo e claro, com modo escuro automático, prints grandes dos projetos e galeria das imagens. Os prints dos projetos ficam na pasta `img/`. Publicado no GitHub Pages, com imagem de prévia (Open Graph) pra quando o link é compartilhado.
+HTML, CSS e JavaScript puro num arquivo só, sem framework e sem build. Visual limpo em cinza-escuro e verde, prints grandes dos projetos e galeria das imagens. Os prints dos projetos ficam na pasta `img/`. Publicado no GitHub Pages, com imagem de prévia (Open Graph) pra quando o link é compartilhado.
