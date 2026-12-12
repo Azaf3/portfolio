@@ -54,7 +54,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
 .nav ul{display:flex; gap:26px; margin-left:auto;}
 .nav ul a{text-decoration:none; font-size:15px; color:var(--muted); font-weight:500;}
 .nav ul a:hover{color:var(--text);}
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:10px; font-weight:600; font-size:15.5px; text-decoration:none; border:1px solid transparent; transition:background 0.15s, border-color 0.15s, transform 0.15s;}
+.btn{font-family:inherit; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:10px; font-weight:600; font-size:15.5px; text-decoration:none; border:1px solid transparent; transition:background 0.15s, border-color 0.15s, transform 0.15s;}
 .btn-primary{background:var(--brand); color:var(--on-brand); box-shadow:0 8px 22px -10px rgba(139,220,46,0.9);}
 .btn-primary:hover{transform:translateY(-1px); filter:brightness(1.06);}
 .btn-ghost{border-color:var(--line); color:var(--text); background:var(--bg);}
@@ -263,6 +263,56 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
 #leaves{z-index:-2;}
 .section.alt{background:radial-gradient(ellipse 50% 40% at 100% 0%, rgba(139,220,46,0.06), transparent 70%), rgba(30,30,30,0.55);}
 .hero::before{z-index:-1;}
+
+/* ---------- Contato em forma de chat ---------- */
+.contact{text-align:left;}
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+.contact-text h2{font-size:clamp(36px, 4.6vw, 56px); margin-top:10px;}
+.contact-lead{margin-top:14px; color:var(--muted); font-size:18px; max-width:28em;}
+.channels{margin-top:30px; display:grid; gap:12px; max-width:420px;}
+.channels a, .channels button{
+  width:100%; display:flex; align-items:center; gap:14px; text-align:left;
+  padding:14px 16px; border-radius:14px; border:1px solid var(--line);
+  background:rgba(28,28,28,0.7); color:var(--text); text-decoration:none; font:inherit; cursor:pointer;
+  transition:border-color 0.2s, transform 0.2s;
+}
+.channels a:hover, .channels button:hover{border-color:rgba(139,220,46,0.5); transform:translateX(4px);}
+.channels span{display:flex; flex-direction:column; font-size:14.5px; color:var(--muted);}
+.channels b{color:var(--text); font-size:15.5px;}
+.channels img{width:22px; height:22px;}
+.mail-ic{display:flex; align-items:center; justify-content:center; width:22px; height:22px; color:var(--brand);}
+.mail-ic svg{width:22px; height:22px;}
+.copy-tag{margin-left:auto; font-style:normal; font-size:13px; font-weight:600; color:var(--accent); padding:3px 9px; border-radius:6px; background:var(--accent-soft);}
+.clock{margin-top:22px; color:var(--muted); font-size:15px;}
+.clock b{color:var(--text); font-variant-numeric:tabular-nums;}
+.chat{
+  position:relative; padding:22px; border-radius:22px;
+  background:rgba(26,26,26,0.92); border:1px solid var(--line);
+  box-shadow:0 30px 80px -30px rgba(139,220,46,0.35);
+}
+.chat::before{content:''; position:absolute; inset:-1px; border-radius:22px; padding:1px; background:linear-gradient(140deg, rgba(139,220,46,0.7), transparent 40%, transparent 70%, rgba(139,220,46,0.4)); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;}
+.chat-head{display:flex; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--line);}
+.chat-head img{width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:50% 25%; border:2px solid var(--brand);}
+.chat-head div{display:flex; flex-direction:column;}
+.chat-head span{display:flex; align-items:center; gap:6px; font-size:13.5px; color:var(--accent);}
+.chat-head i{width:7px; height:7px; border-radius:50%; background:var(--ok); box-shadow:0 0 8px var(--ok);}
+.bubble-in{margin:18px 0 20px; max-width:88%; padding:12px 16px; border-radius:16px 16px 16px 4px; background:#262626; font-size:15.5px;}
+.chat label{display:block; font-size:13.5px; font-weight:600; color:var(--muted); margin:12px 0 6px;}
+.chat input, .chat textarea{
+  width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line);
+  background:#121212; color:var(--text); font:inherit; font-size:15.5px; resize:vertical;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.chat input:focus, .chat textarea:focus{outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(139,220,46,0.18);}
+.chat [aria-invalid="true"]{border-color:#E5484D;}
+.err{min-height:20px; margin-top:8px; font-size:14px; color:#FF7B7F;}
+.chat-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;}
+.chat-actions .btn{flex:1; min-width:170px;}
+.contact::before{left:75%;}
+@media (max-width:960px){
+  .contact-grid{grid-template-columns:1fr; gap:40px;}
+  .channels{max-width:none;}
+}
 
 </style>
 </head>
@@ -483,26 +533,42 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
   </section>
 
   <section class="section contact" id="contato">
-    <div class="wrap">
-      <div class="head">
+    <div class="wrap contact-grid">
+      <div class="contact-text">
         <p class="kicker">Contato</p>
-        <h2>Vamos conversar?</h2>
-        <p>Se o meu perfil combina com o que a sua equipe procura, é só chamar.</p>
+        <h2>Bora conversar?</h2>
+        <p class="contact-lead">Se o meu perfil combina com o que a sua equipe procura, me manda um recado. Respondo rápido.</p>
+        <ul class="channels">
+          <li><a href="https://www.linkedin.com/in/israelazafe/" target="_blank" rel="noopener"><img src="img/tech/linkedin.svg" alt="" width="22" height="22"><span><b>LinkedIn</b>in/israelazafe</span></a></li>
+          <li><a href="https://github.com/Azaf3" target="_blank" rel="noopener"><img src="img/tech/github.svg" alt="" class="mono" width="22" height="22"><span><b>GitHub</b>github.com/Azaf3</span></a></li>
+          <li><button type="button" class="copy" data-copy="azaf3.dev@gmail.com"><span class="mail-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><b>E-mail</b>azaf3.dev@gmail.com</span><em class="copy-tag">copiar</em></button></li>
+        </ul>
+        <p class="clock">Agora são <b id="hora">--:--</b> em Brasília</p>
       </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/israelazafe/" target="_blank" rel="noopener">Falar no LinkedIn</a>
-        <a class="btn btn-ghost" href="mailto:azaf3.dev@gmail.com">Enviar e-mail</a>
-        <a class="btn btn-ghost" href="https://wa.me/5561986239797" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-      <p class="contact-meta"><a href="mailto:azaf3.dev@gmail.com">azaf3.dev@gmail.com</a> · (61) 98623-9797</p>
+      <form class="chat" id="recado" novalidate>
+        <div class="chat-head">
+          <img src="img/israel-foto.jpg" alt="" width="44" height="44">
+          <div><b>Israel Azafe</b><span><i aria-hidden="true"></i>Aberto a vagas</span></div>
+        </div>
+        <div class="bubble-in">Oi! Valeu por passar por aqui. Me conta sobre a vaga ou o projeto que eu te respondo.</div>
+        <label for="r-nome">Seu nome</label>
+        <input id="r-nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Ana, recrutadora na Empresa X">
+        <label for="r-msg">Mensagem</label>
+        <textarea id="r-msg" name="msg" rows="4" placeholder="Oi, Israel! Vi seu portfólio e queria conversar sobre uma vaga de front-end..."></textarea>
+        <p class="err" id="r-err" role="alert"></p>
+        <div class="chat-actions">
+          <button class="btn btn-primary" type="submit" data-via="whatsapp">Enviar pelo WhatsApp</button>
+          <button class="btn btn-ghost" type="submit" data-via="email">Enviar por e-mail</button>
+        </div>
+      </form>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <span>Israel Azafe, Brasília/DF</span>
-    <a href="https://github.com/Azaf3" target="_blank" rel="noopener">github.com/Azaf3</a>
+    <span>Israel Azafe, Brasília/DF · feito com HTML, CSS e JavaScript puro</span>
+    <a href="#">Voltar ao topo ↑</a>
   </div>
 </footer>
 
@@ -523,7 +589,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
     const cw = document.getElementById('wind'), cl = document.getElementById('leaves');
     const wx = cw.getContext('2d'), lx = cl.getContext('2d');
     let w = 0, h = 0, dpr = 1, parts = [], leaves = [], t = 0, raf = 0;
-    const K = still ? 0.45 : 1;
+    const K = still ? 0.6 : 1;
     const BG = '20,20,20';
     function size(){
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -538,22 +604,22 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
     }
     function spawn(anywhere){
       return { x: anywhere ? Math.random() * w : -10 - Math.random() * 80, y: Math.random() * h,
-        v: 0.9 + Math.random() * 1.7, life: 120 + Math.random() * 260,
-        a: 0.12 + Math.random() * 0.3, bright: Math.random() < 0.12 };
+        v: 0.3 + Math.random() * 0.55, life: 260 + Math.random() * 480,
+        a: 0.2 + Math.random() * 0.38, bright: Math.random() < 0.12 };
     }
     function leaf(anywhere){
       return { x: anywhere ? Math.random() * w : -30, y: Math.random() * h * 0.9,
         s: 6 + Math.random() * 7, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.04,
-        v: 0.6 + Math.random() * 1.1, sway: Math.random() * 6.28,
+        v: 0.25 + Math.random() * 0.4, sway: Math.random() * 6.28,
         c: ['#8BDC2E', '#6FBF22', '#A8EB5A', '#4E9A1A'][Math.floor(Math.random() * 4)] };
     }
     function angle(x, y){
-      return Math.sin(x * 0.0026 + t * 0.005) * Math.cos(y * 0.003 - t * 0.004) * 0.75 + Math.sin(y * 0.004 + t * 0.003) * 0.25 - 0.06;
+      return Math.sin(x * 0.0026 + t * 0.0018) * Math.cos(y * 0.003 - t * 0.0014) * 0.75 + Math.sin(y * 0.004 + t * 0.001) * 0.25 - 0.06;
     }
     function frame(){
       t += K;
-      const gust = (1 + 0.6 * Math.max(0, Math.sin(t * 0.006))) * K;
-      wx.fillStyle = 'rgba(' + BG + ',0.075)'; wx.fillRect(0, 0, w, h);
+      const gust = (1 + 0.25 * Math.max(0, Math.sin(t * 0.002))) * K;
+      wx.fillStyle = 'rgba(' + BG + ',0.045)'; wx.fillRect(0, 0, w, h);
       wx.lineCap = 'round';
       for(const p of parts){
         const a = angle(p.x, p.y), sp = p.v * gust;
@@ -567,8 +633,8 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
       lx.clearRect(0, 0, w, h);
       for(const l of leaves){
         const a = angle(l.x, l.y);
-        l.x += Math.cos(a) * l.v * gust * 1.6 + 0.2; l.y += Math.sin(a) * l.v + Math.sin(t * 0.02 + l.sway) * 0.35;
-        l.r += l.vr * gust; l.y += 0;
+        l.x += Math.cos(a) * l.v * gust * 1.6 + 0.2; l.y += Math.sin(a) * l.v + Math.sin(t * 0.01 + l.sway) * 0.2;
+        l.r += l.vr * gust * 0.5;
         if(l.x > w + 40 || l.y > h + 40 || l.y < -40) Object.assign(l, leaf(false));
         lx.save(); lx.translate(l.x, l.y); lx.rotate(l.r); lx.globalAlpha = 0.55;
         lx.fillStyle = l.c; lx.beginPath();
@@ -659,6 +725,44 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
       const dx = e.changedTouches[0].clientX - x0;
       if(Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
       x0 = null;
+    });
+  })();
+
+  // Contato: relógio de Brasília, copiar e-mail e recado que abre o WhatsApp ou o e-mail já preenchido
+  (function(){
+    const hora = document.getElementById('hora');
+    const tick = () => { hora.textContent = new Intl.DateTimeFormat('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'}).format(new Date()); };
+    tick(); setInterval(tick, 20000);
+
+    document.querySelectorAll('.copy').forEach(btn => {
+      const tag = btn.querySelector('.copy-tag');
+      btn.addEventListener('click', async () => {
+        const val = btn.dataset.copy;
+        try{ await navigator.clipboard.writeText(val); tag.textContent = 'copiado!'; }
+        catch(e){ window.location.href = 'mailto:' + val; }
+        setTimeout(() => { tag.textContent = 'copiar'; }, 1800);
+      });
+    });
+
+    const form = document.getElementById('recado');
+    const nome = document.getElementById('r-nome'), msg = document.getElementById('r-msg'), err = document.getElementById('r-err');
+    let via = 'whatsapp';
+    form.querySelectorAll('[data-via]').forEach(b => b.addEventListener('click', () => { via = b.dataset.via; }));
+    [nome, msg].forEach(el => el.addEventListener('input', () => { el.removeAttribute('aria-invalid'); err.textContent = ''; }));
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const n = nome.value.trim(), m = msg.value.trim();
+      if(m.length < 10){
+        msg.setAttribute('aria-invalid', 'true');
+        err.textContent = m ? 'Escreve um pouco mais, pelo menos 10 caracteres.' : 'Escreve a mensagem antes de enviar.';
+        msg.focus(); return;
+      }
+      const texto = (n ? 'Oi, Israel! Aqui é ' + n + '.\n\n' : '') + m;
+      if(via === 'email'){
+        window.location.href = 'mailto:azaf3.dev@gmail.com?subject=' + encodeURIComponent('Contato pelo portfólio' + (n ? ' - ' + n : '')) + '&body=' + encodeURIComponent(texto);
+      } else {
+        window.open('https://wa.me/5561986239797?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+      }
     });
   })();
 </script>
