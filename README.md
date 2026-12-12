@@ -25,4 +25,4 @@ Mais projetos, em cards com print de cada um:
 
 ## Stack
 
-HTML, CSS e JavaScript puro num arquivo só, sem framework e sem build. Visual de mangá: quadros com borda grossa, retícula, fonte de pincel, tinta preta rasgada e detalhes em vermelho. Os prints dos projetos ficam na pasta `img/`. Publicado no GitHub Pages, com imagem de prévia (Open Graph) pra quando o link é compartilhado.
+HTML, CSS e JavaScript puro num arquivo só, sem framework e sem build. Visual preto e dourado com pinceladas douradas, cards com ícone e prints dos projetos que abrem numa galeria. Os prints dos projetos ficam na pasta `img/`. Publicado no GitHub Pages, com imagem de prévia (Open Graph) pra quando o link é compartilhado.

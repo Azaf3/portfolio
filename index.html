@@ -3,223 +3,211 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Israel (Azaf3) · Dev front-end em Brasília</title>
-<meta name="description" content="Dev front-end júnior em Brasília/DF. React, TypeScript e React Native, com projetos em uso de verdade.">
+<title>Israel Azafe · Dev front-end em Brasília</title>
+<meta name="description" content="Israel Azafe, dev front-end júnior em Brasília/DF. React, TypeScript e React Native, com projetos em uso de verdade.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://azaf3.github.io/portfolio/">
-<meta property="og:title" content="Israel (Azaf3) · Dev front-end em Brasília">
-<meta property="og:description" content="Dev front-end júnior em Brasília/DF. React, TypeScript e React Native, com projetos em uso de verdade.">
+<meta property="og:title" content="Israel Azafe · Dev front-end em Brasília">
+<meta property="og:description" content="Israel Azafe, dev front-end júnior em Brasília/DF. React, TypeScript e React Native, com projetos em uso de verdade.">
 <meta property="og:image" content="https://azaf3.github.io/portfolio/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#141416">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080B'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23EEF1F4' stroke-opacity='.5'/%3E%3Cpath d='M16 7v18M11 12h10' stroke='%23E3262F' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B0A08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230B0A08'/%3E%3Cpath d='m15 17 5-5-5-5M9 7l-5 5 5 5' fill='none' stroke='%23D9A93A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Knewave&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#141416;
-  --paper-2:#1C1C20;
-  --ink:#050506;
-  --bone:#F2F0EA;
-  --gray:#A6A6AE;
-  --red:#E0242C;
-  --line:rgba(242,240,234,0.16);
-  --brush:'Knewave', 'Impact', sans-serif;
-  --text:'Alegreya Sans', 'Segoe UI', sans-serif;
-  --torn:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%2060%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C60%20L0%2C19%20L17%2C15%20L33%2C52%20L73%2C19%20L104%2C16%20L116%2C58%20L122%2C48%20L161%2C17%20L185%2C43%20L227%2C12%20L260%2C32%20L280%2C12%20L324%2C34%20L347%2C35%20L390%2C32%20L417%2C29%20L436%2C47%20L445%2C51%20L451%2C21%20L482%2C24%20L522%2C46%20L528%2C18%20L563%2C25%20L600%2C35%20L637%2C37%20L643%2C19%20L682%2C19%20L700%2C47%20L706%2C10%20L743%2C54%20L780%2C9%20L804%2C45%20L831%2C38%20L871%2C17%20L893%2C45%20L899%2C54%20L918%2C37%20L924%2C16%20L963%2C22%20L980%2C28%20L995%2C37%20L1001%2C16%20L1030%2C37%20L1036%2C32%20L1058%2C14%20L1089%2C28%20L1135%2C20%20L1156%2C46%20L1162%2C20%20L1204%2C32%20L1219%2C20%20L1234%2C57%20L1240%2C15%20L1256%2C35%20L1301%2C51%20L1336%2C44%20L1360%2C41%20L1366%2C50%20L1409%2C24%20L1440%2C38%20L1440%2C60%20Z%27/%3E%3C/svg%3E");
-  --tone:radial-gradient(circle, rgba(242,240,234,0.07) 1px, transparent 1.4px) 0 0 / 7px 7px;
+  --black:#0B0A08;
+  --panel:#14120E;
+  --panel-2:#1B1812;
+  --gold:#D9A93A;
+  --gold-hi:#F2C75C;
+  --cream:#EDE6D6;
+  --muted:#A89F8C;
+  --line:rgba(217,169,58,0.28);
+  --line-soft:rgba(237,230,214,0.10);
+  --grad:linear-gradient(135deg, #F7D47A 0%, #D9A93A 45%, #B5841F 100%);
+  --head:'Sora', 'Segoe UI', sans-serif;
+  --text:'Inter', 'Segoe UI', sans-serif;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
-html{scroll-behavior:smooth; overflow-x:clip; background:var(--tone), var(--paper);}
-body{color:var(--bone); font-family:var(--text); font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+html{scroll-behavior:smooth; overflow-x:clip; background:var(--black);}
+body{color:var(--cream); font-family:var(--text); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;}
 img{display:block; max-width:100%; height:auto;}
 a{color:inherit;}
 ul{list-style:none;}
-h1,h2,h3{font-family:var(--brush); font-weight:400; line-height:1.05; letter-spacing:0.01em;}
+h1,h2,h3{font-family:var(--head); font-weight:700; line-height:1.15; letter-spacing:-0.01em;}
 .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
-:focus-visible{outline:3px solid var(--red); outline-offset:3px;}
-.skip{position:absolute; left:16px; top:-60px; background:var(--red); color:#fff; padding:10px 16px; z-index:50;}
+:focus-visible{outline:2px solid var(--gold-hi); outline-offset:3px; border-radius:4px;}
+.skip{position:absolute; left:16px; top:-60px; background:var(--gold); color:var(--black); padding:10px 16px; z-index:60; border-radius:6px;}
 .skip:focus{top:16px;}
 .nowrap{white-space:nowrap;}
+svg.i{width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none;}
+.eyebrow{font-family:var(--head); font-size:13px; font-weight:600; letter-spacing:0.38em; text-transform:uppercase; color:var(--gold);}
 
-/* Quadro de mangá: borda clara grossa, contorno preto e sombra dura */
-.panel{
-  position:relative; background:var(--ink); overflow:hidden;
-  border:3px solid var(--bone);
-  box-shadow:0 0 0 3px var(--ink), 8px 8px 0 3px var(--ink);
-}
-.tilt-l{transform:rotate(-1deg);}
-.tilt-r{transform:rotate(0.8deg);}
-.speed{
-  background:
-    repeating-conic-gradient(from 0deg at 50% 50%, rgba(242,240,234,0.09) 0deg 1.2deg, transparent 1.2deg 6deg),
-    var(--paper-2);
-}
+/* ---------- Barra do topo ---------- */
+.nav{position:sticky; top:0; z-index:40; background:rgba(11,10,8,0.86); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line-soft);}
+.nav .wrap{display:flex; align-items:center; gap:28px; height:68px;}
+.logo{display:flex; align-items:center; gap:10px; font-family:var(--head); font-weight:700; font-size:22px; text-decoration:none; color:var(--cream);}
+.logo svg{color:var(--gold); font-size:24px;}
+.logo b{color:var(--gold); font-weight:700;}
+.nav ul{display:flex; gap:28px; margin-left:auto;}
+.nav ul a{font-size:15px; text-decoration:none; color:var(--cream); padding:6px 0; border-bottom:2px solid transparent;}
+.nav ul a:hover, .nav ul a[aria-current]{border-color:var(--gold);}
+.nav-gh{display:flex; align-items:center; gap:8px; padding:8px 16px; border:1px solid var(--gold); border-radius:8px; text-decoration:none; font-size:15px; font-weight:500;}
+.nav-gh:hover{background:rgba(217,169,58,0.12);}
 
-/* ---------- Topo em quadros ---------- */
-.hero{position:relative; padding:48px 0 96px; isolation:isolate;}
-#embers{position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;}
-.page{position:relative; z-index:1; display:grid; grid-template-columns:1.05fr 1fr; grid-template-rows:auto auto; gap:22px;}
-.p-photo{grid-row:1 / span 2; min-height:520px;}
-.p-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:30% 20%;}
-.p-photo::after{
-  content:''; position:absolute; inset:0; pointer-events:none;
-  background:radial-gradient(circle, rgba(0,0,0,0.35) 1.2px, transparent 1.6px) 0 0 / 5px 5px;
-  -webkit-mask:linear-gradient(180deg, transparent 40%, #000); mask:linear-gradient(180deg, transparent 40%, #000);
-}
-.cracks{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;}
-.cracks path{fill:none; stroke:var(--red); stroke-width:1.6; stroke-linejoin:miter; filter:drop-shadow(0 0 4px rgba(224,36,44,0.9));}
-.cracks .ink-blot{fill:var(--ink); stroke:none; filter:none;}
-.bubble{
-  position:absolute; left:22px; top:22px; z-index:2;
-  max-width:230px; padding:12px 16px;
-  background:var(--bone); color:var(--ink);
-  font-family:var(--brush); font-size:20px; line-height:1.15;
-  border:3px solid var(--ink); border-radius:50% / 42%;
-}
-.bubble::after{content:''; position:absolute; left:62%; bottom:-20px; border:12px solid transparent; border-top:16px solid var(--bone); transform:skewX(-20deg);}
-.p-name{padding:34px 32px 30px; display:flex; flex-direction:column; justify-content:center;}
-.hero h1{font-size:clamp(64px, 9vw, 128px); line-height:0.92; color:var(--bone); text-shadow:5px 5px 0 var(--red);}
-.role{margin-top:14px; font-family:var(--brush); font-size:clamp(20px, 2.2vw, 28px); color:var(--bone);}
-.p-intro{padding:28px 30px 30px;}
-.lead{font-size:20px; line-height:1.5;}
-.sub{margin-top:12px; color:var(--gray);}
-.actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:26px;}
-.btn{
-  display:inline-block; text-decoration:none;
-  font-family:var(--brush); font-size:19px; letter-spacing:0.02em;
-  padding:11px 22px; color:var(--bone);
-  border:3px solid var(--bone); box-shadow:4px 4px 0 var(--ink);
-  transition:transform 0.15s, box-shadow 0.15s;
-}
-.btn:hover{transform:translate(-2px, -2px); box-shadow:6px 6px 0 var(--ink);}
-.btn:active{transform:translate(2px, 2px); box-shadow:1px 1px 0 var(--ink);}
-.btn-main{background:var(--red); color:#fff;}
+/* ---------- Topo ---------- */
+.hero{position:relative; overflow:hidden; isolation:isolate; border-bottom:1px solid var(--line-soft);}
+.hero-brush{position:absolute; right:-260px; top:-60px; width:1100px; max-width:none; z-index:-3; opacity:0.9; -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 98%); mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 98%);}
+.hero::before{content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, var(--black) 0%, rgba(11,10,8,0.92) 34%, rgba(11,10,8,0.35) 58%, transparent 75%);}
+.hero-corner{position:absolute; left:-260px; bottom:-190px; width:620px; max-width:none; z-index:0; opacity:0.5; pointer-events:none; -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 50%, transparent 98%); mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 50%, transparent 98%); transform:rotate(180deg);}
+.hero-photo{position:absolute; right:0; bottom:0; width:min(680px, 52%); max-width:none; z-index:-2;}
+.hero .wrap{padding-top:72px; padding-bottom:84px;}
+.hero-text{max-width:560px;}
+.hero h1{font-size:clamp(46px, 6.4vw, 80px); margin-top:14px; letter-spacing:-0.02em;}
+.tagline{font-size:clamp(19px, 2vw, 24px); color:var(--cream); margin-top:6px; font-weight:300;}
+.bar{width:72px; height:3px; background:var(--grad); margin:24px 0; border-radius:2px;}
+.lead{font-size:18px; max-width:30em;}
+.sub{margin-top:10px; color:var(--muted); max-width:32em;}
+.actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:32px;}
+.btn{display:inline-flex; align-items:center; gap:12px; padding:14px 24px; border-radius:8px; text-decoration:none; font-weight:600; font-size:16px; transition:transform 0.15s, box-shadow 0.2s, background 0.2s;}
+.btn svg{font-size:20px;}
+.btn-gold{background:var(--grad); color:#1A1306; box-shadow:0 8px 24px -8px rgba(217,169,58,0.55);}
+.btn-gold:hover{transform:translateY(-2px); box-shadow:0 12px 30px -8px rgba(217,169,58,0.75);}
+.btn-line{border:1px solid var(--cream); color:var(--cream);}
+.btn-line:hover{background:rgba(237,230,214,0.08);}
 
-/* ---------- Faixas de tinta com borda rasgada ---------- */
-.ink{position:relative; background:var(--ink); margin:70px 0;}
-.ink::before, .ink::after{
-  content:''; position:absolute; left:0; right:0; height:60px; background:var(--ink);
-  -webkit-mask:var(--torn) 0 0 / 100% 100% no-repeat; mask:var(--torn) 0 0 / 100% 100% no-repeat;
-}
-.ink::before{top:-59px;}
-.ink::after{bottom:-59px; transform:scale(-1, -1);}
-
-/* ---------- Títulos de seção com pincelada vermelha ---------- */
-h2{font-size:clamp(38px, 5vw, 64px); position:relative; display:inline-block; z-index:0;}
-h2::after{
-  content:''; position:absolute; left:-10px; right:-14px; bottom:4px; height:0.34em; z-index:-1;
-  background:var(--red); transform:skewX(-14deg) rotate(-1.2deg);
-  clip-path:polygon(0 30%, 4% 0, 100% 18%, 97% 100%, 2% 86%);
-}
+/* ---------- Seções ---------- */
+section{padding:84px 0; border-bottom:1px solid var(--line-soft);}
+.head-row{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:36px;}
+h2{font-size:clamp(28px, 3.4vw, 40px); margin-top:10px;}
+.head-note{display:flex; align-items:center; gap:14px; font-family:var(--head); font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:var(--cream);}
+.head-note::before{content:''; width:34px; height:2px; background:var(--gold);}
 
 /* ---------- Sobre ---------- */
-.about{padding:40px 0 60px;}
-.about-grid{display:grid; grid-template-columns:1fr 2fr; gap:48px; align-items:start;}
-.about-text{font-size:21px; line-height:1.55; max-width:34em;}
-.facts{margin-top:32px; border-top:2px solid var(--line);}
-.facts div{display:grid; grid-template-columns:150px 1fr; gap:16px; padding:12px 0; border-bottom:2px solid var(--line);}
-.facts dt{font-family:var(--brush); color:var(--gray); font-size:17px;}
+.about-grid{display:grid; grid-template-columns:1fr 1.05fr; gap:56px; align-items:center;}
+.about-title{border-left:3px solid var(--gold); padding-left:24px;}
+.about-text{margin-top:18px; color:#D6CFBF; max-width:32em;}
+.facts{border:1px solid var(--line); border-radius:14px; padding:8px 24px; background:var(--panel);}
+.facts div{display:grid; grid-template-columns:30px 120px 1fr; gap:12px; align-items:center; padding:13px 0; border-bottom:1px solid var(--line-soft);}
+.facts div:last-child{border-bottom:0;}
+.facts svg{color:var(--gold); font-size:22px;}
+.facts dt{font-weight:600;}
+.facts dd{color:#D6CFBF; padding-left:16px; border-left:1px solid var(--line-soft);}
 
-/* ---------- Projetos ---------- */
-.featured{padding:40px 0 30px;}
-.section-head{padding-top:24px;}
-.section-head p{margin-top:12px; color:var(--gray); max-width:36em;}
-.project{padding:70px 0;}
-.project-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:64px; align-items:center;}
-.project.flip .project-text{order:2;}
-.project.flip .project-media{order:1;}
-.kind{display:inline-block; font-family:var(--brush); font-size:16px; color:var(--ink); background:var(--bone); padding:3px 12px; margin-bottom:14px; transform:rotate(-1.5deg);}
-.project h3{font-size:clamp(32px, 3.6vw, 48px); margin-bottom:16px;}
-.desc{color:#CFCFD6; max-width:34em;}
-.stack{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;}
-.stack li{font-size:15px; padding:2px 10px; border:2px solid var(--line); color:var(--bone);}
-.links{display:flex; flex-wrap:wrap; gap:22px; margin-top:24px;}
-.link{font-family:var(--brush); font-size:19px; color:#FF4A51; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px;}
-.link:hover{color:#fff; text-decoration-color:var(--red);}
-.project-media{position:relative; padding:0 0 56px;}
-.shot-main img{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top;}
-.shot-phone{position:absolute; bottom:0; right:-12px; width:30%; max-width:175px; transform:rotate(3deg);}
-.project.flip .shot-phone{right:auto; left:-12px; transform:rotate(-3deg);}
-.shot-phone img{width:100%;}
-.thumbs{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-top:22px; max-width:450px;}
-.thumbs a{display:block; border:2px solid var(--bone); box-shadow:3px 3px 0 var(--ink); overflow:hidden;}
-.thumbs a:hover{border-color:var(--red);}
+/* ---------- Cards de projeto ---------- */
+.grid-feat{display:grid; grid-template-columns:repeat(6, 1fr); gap:22px;}
+.grid-feat .card:nth-child(-n+3){grid-column:span 2;}
+.grid-feat .card:nth-child(n+4){grid-column:span 3;}
+.grid-more{display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;}
+.card{
+  position:relative; display:flex; flex-direction:column;
+  background:linear-gradient(180deg, var(--panel-2), var(--panel));
+  border:1px solid var(--line); border-radius:14px; overflow:hidden;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover{border-color:var(--gold); box-shadow:0 14px 40px -18px rgba(217,169,58,0.45);}
+.shot{position:relative; border-bottom:1px solid var(--line); background:#000;}
+.shot > img{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top;}
+.shot .mini{position:absolute; right:12px; bottom:-18px; width:22%; max-width:96px; border:2px solid var(--gold); border-radius:10px; overflow:hidden; box-shadow:0 10px 24px -8px rgba(0,0,0,0.8);}
+.card-body{padding:22px 22px 22px; display:flex; flex-direction:column; flex:1;}
+.card-top{display:flex; align-items:center; gap:12px; padding-right:34px;}
+.card-top > svg{color:var(--gold); font-size:30px;}
+.card h3{font-size:21px;}
+.go{position:absolute; right:16px; top:16px; z-index:2; display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:rgba(11,10,8,0.75); border:1px solid var(--line); color:var(--cream); text-decoration:none;}
+.go:hover{border-color:var(--gold); color:var(--gold-hi);}
+.go svg{font-size:17px;}
+.card .desc{margin-top:12px; font-size:15.5px; color:#D6CFBF;}
+.thumbs{display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:14px;}
+.thumbs a{display:block; border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+.thumbs a:hover{border-color:var(--gold);}
 .thumbs img{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top left;}
-.note{margin-top:8px; font-size:15px; color:var(--gray);}
-
-.more{padding:70px 0 60px;}
-.cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:56px 34px; margin-top:44px;}
-.card:nth-child(odd) .panel{transform:rotate(-0.8deg);}
-.card:nth-child(even) .panel{transform:rotate(0.8deg);}
-.card .panel img{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top;}
-.card-body{padding:20px 4px 0;}
-.card h3{font-size:27px; margin-bottom:10px;}
-.card .kind{font-size:14px;}
-.card .desc{font-size:17px;}
-.card .stack{margin-top:14px;}
-.card .link{display:inline-block; margin-top:18px;}
+.note{margin-top:6px; font-size:13.5px; color:var(--muted);}
+.stack{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:18px;}
+.stack li{font-size:13.5px; padding:3px 11px; border:1px solid var(--line); border-radius:6px; color:var(--cream);}
+.more-links{display:flex; flex-wrap:wrap; gap:16px; margin-top:12px; font-size:15px;}
+.more-links a{color:var(--gold-hi); text-underline-offset:4px;}
 .zoomable{cursor:zoom-in;}
 
-/* ---------- Contato ---------- */
-.contact{padding:50px 0 60px; margin-bottom:0;}
-.contact::after{display:none;}
-.contact-sub{margin-top:16px; color:var(--gray); max-width:34em;}
-.contact-list{margin-top:34px; border-top:2px solid var(--line); max-width:720px;}
-.contact-list li{display:grid; grid-template-columns:150px 1fr; gap:16px; align-items:baseline; padding:14px 0; border-bottom:2px solid var(--line);}
-.contact-list span{font-family:var(--brush); color:var(--gray); font-size:17px;}
-.contact-list a{font-weight:500; font-size:clamp(19px, 2.4vw, 24px); text-decoration:none; word-break:break-word;}
-.contact-list a:hover{color:#FF4A51;}
+/* ---------- Faixa de contato ---------- */
+.cta{padding:70px 0; border-bottom:0;}
+.band{position:relative; isolation:isolate; display:grid; grid-template-columns:max-content minmax(0,1fr) max-content; gap:40px; align-items:center; padding:52px 56px;}
+.band-brush{position:absolute; inset:-30px -60px; width:calc(100% + 120px); height:calc(100% + 60px); max-width:none; object-fit:fill; z-index:-2; opacity:0.9; -webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);}
+.band::before{content:''; position:absolute; inset:14px 10px; background:rgba(11,10,8,0.9); border-radius:10px; z-index:-1;}
+.band h2{margin:0; font-size:clamp(30px, 3.6vw, 44px); line-height:1.1; padding-right:40px; border-right:1px solid var(--line);}
+.band p{color:#D6CFBF; max-width:34em;}
+
+/* ---------- Rodapé ---------- */
+.foot{border-top:1px solid var(--line-soft); padding:30px 0;}
+.foot .wrap{display:flex; align-items:center; gap:28px; flex-wrap:wrap;}
+.foot ul{display:flex; gap:24px; margin-left:auto;}
+.foot ul a{text-decoration:none; font-size:15px;}
+.foot ul a:hover{color:var(--gold-hi);}
+.social{display:flex; gap:18px;}
+.social a{color:var(--cream); font-size:24px; display:flex;}
+.social a:hover{color:var(--gold-hi);}
+.contact-line{width:100%; color:var(--muted); font-size:14.5px;}
+.contact-line a{color:var(--cream);}
 
 /* ---------- Galeria ---------- */
-.lb{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; background:rgba(5,5,6,0.95); opacity:0; visibility:hidden; transition:opacity 0.25s, visibility 0.25s;}
+.lb{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; background:rgba(8,7,5,0.95); opacity:0; visibility:hidden; transition:opacity 0.25s, visibility 0.25s;}
 .lb.open{opacity:1; visibility:visible;}
 .lb-figure{display:flex; flex-direction:column; align-items:center; gap:14px; max-width:92vw;}
-.lb-img{max-width:min(92vw, 1400px); max-height:80vh; width:auto; border:3px solid var(--bone); transition:opacity 0.2s;}
-.lb-cap{font-size:16px; color:var(--gray); text-align:center; max-width:640px; padding:0 16px;}
-.lb-cap b{font-family:var(--brush); font-weight:400; color:#FF4A51; margin-right:10px;}
-.lb-btn{position:absolute; display:flex; align-items:center; justify-content:center; width:50px; height:50px; border:3px solid var(--bone); background:var(--ink); color:var(--bone); font-size:24px; line-height:1; cursor:pointer;}
-.lb-btn:hover{border-color:var(--red);}
+.lb-img{max-width:min(92vw, 1400px); max-height:80vh; width:auto; border:1px solid var(--line); border-radius:8px; transition:opacity 0.2s;}
+.lb-cap{font-size:15px; color:var(--muted); text-align:center; max-width:640px; padding:0 16px;}
+.lb-cap b{color:var(--gold-hi); margin-right:10px;}
+.lb-btn{position:absolute; display:flex; align-items:center; justify-content:center; width:48px; height:48px; border-radius:50%; border:1px solid var(--gold); background:var(--panel); color:var(--cream); font-size:22px; line-height:1; cursor:pointer;}
+.lb-btn:hover{background:rgba(217,169,58,0.15);}
 .lb-prev{left:24px; top:50%; transform:translateY(-50%);}
 .lb-next{right:24px; top:50%; transform:translateY(-50%);}
 .lb-close{right:24px; top:24px;}
 .lb.single .lb-prev, .lb.single .lb-next{display:none;}
 
 /* ---------- Telas menores ---------- */
-@media (max-width:980px){
-  .page{grid-template-columns:1fr;}
-  .p-photo{grid-row:auto; min-height:0; aspect-ratio:6/5;}
-  .project-grid{grid-template-columns:1fr; gap:40px;}
-  .project.flip .project-text{order:1;}
-  .project.flip .project-media{order:2;}
-  .cards{grid-template-columns:repeat(2, 1fr);}
-  .about-grid{grid-template-columns:1fr; gap:20px;}
+@media (max-width:1000px){
+  .hero::before{background:linear-gradient(180deg, var(--black) 30%, rgba(11,10,8,0.5) 60%, transparent);}
+  .hero-photo{z-index:0;}
+  .nav ul{display:none;}
+  .nav-gh{margin-left:auto;}
+  .hero-photo{position:relative; width:100%; margin-top:-20px;}
+  .hero .wrap{padding-bottom:0;}
+  .hero-brush{right:-420px; top:auto; bottom:0;}
+  .about-grid{grid-template-columns:1fr; gap:36px;}
+  .grid-feat{grid-template-columns:repeat(2, 1fr);}
+  .grid-feat .card:nth-child(n){grid-column:span 1;}
+  .grid-feat .card:last-child{grid-column:span 2;}
+  .grid-more{grid-template-columns:repeat(2, 1fr);}
+  .band{grid-template-columns:1fr; gap:18px; padding:44px 36px;}
+  .band h2{border-right:0; padding-right:0;}
+  .foot ul{display:none;}
+  .social{margin-left:auto;}
 }
 @media (max-width:640px){
   .wrap{padding:0 20px;}
-  .hero{padding:24px 0 72px;}
-  .p-name, .p-intro{padding:24px 20px;}
-  .bubble{font-size:17px; max-width:190px; left:14px; top:14px;}
-  .lead{font-size:19px;}
-  .cards{grid-template-columns:1fr;}
-  .facts div, .contact-list li{grid-template-columns:1fr; gap:2px;}
-  .shot-phone, .project.flip .shot-phone{right:-6px; left:auto; width:34%;}
-  .project{padding:52px 0;}
-  .ink::before, .ink::after{height:30px;}
-  .ink::before{top:-29px;}
-  .ink::after{bottom:-29px;}
+  .logo{font-size:19px;}
+  .hero .wrap{padding-top:44px;}
+  .eyebrow{letter-spacing:0.24em;}
+  .grid-feat, .grid-more{grid-template-columns:1fr;}
+  .grid-feat .card:last-child{grid-column:span 1;}
+  .facts{padding:6px 16px;}
+  .facts div{grid-template-columns:26px 1fr; gap:4px 10px;}
+  .facts dd{grid-column:2; padding-left:0; border-left:0;}
+  section{padding:64px 0;}
+  .band{padding:40px 26px;}
+  .band-brush{inset:-16px -24px; width:calc(100% + 48px); height:calc(100% + 32px);}
   .lb-prev, .lb-next{top:auto; bottom:22px; transform:none;}
-  .lb-prev{left:calc(50% - 62px);}
-  .lb-next{right:calc(50% - 62px);}
+  .lb-prev{left:calc(50% - 60px);}
+  .lb-next{right:calc(50% - 60px);}
   .lb-close{right:14px; top:14px;}
   .lb-img{max-height:70vh;}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
-  *{animation:none !important; transition:none !important;}
+  *{transition:none !important;}
 }
 
 </style>
@@ -227,220 +215,204 @@ h2::after{
 <body>
 <a class="skip" href="#projetos">Pular para os projetos</a>
 
-<header class="hero">
-  <canvas id="embers" aria-hidden="true"></canvas>
-  <div class="wrap page">
-    <div class="panel p-photo tilt-l">
-      <img src="img/israel-manga.jpg" alt="Israel trabalhando no computador, em preto e branco" width="600" height="515">
-      <svg class="cracks" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true">
-        <path class="ink-blot" d="M0,520 L0,430 L22,446 L30,410 L58,452 L80,418 L96,470 L130,440 L150,488 L190,470 L214,520 Z"/>
-        <path class="ink-blot" d="M600,0 L600,120 L578,96 L566,140 L540,92 L520,118 L506,60 L470,74 L462,24 L420,30 L410,0 Z"/>
-        <path d="M82,509 L88,510 L93,510 L97,505 L100,501 L103,499 L108,497 L114,497"/><path d="M136,548 L147,543 L159,538 L166,538 L176,531"/><path d="M66,509 L82,509 L97,520 L111,526 L122,545 L136,548"/><path d="M111,484 L116,483 L118,479 L121,473 L124,468 L128,465 L132,464 L136,462"/><path d="M116,470 L125,466 L135,469 L146,462 L154,458"/><path d="M127,459 L127,452 L128,444 L126,434 L125,426 L127,420"/><path d="M100,495 L111,484 L116,470 L127,459 L128,436 L130,422"/><path d="M159,487 L170,490 L176,485 L184,484 L189,479 L198,481"/><path d="M162,473 L163,464 L160,460 L161,454 L163,447 L167,441 L171,436"/><path d="M168,461 L165,453 L162,447 L163,439 L165,432 L167,423 L165,416"/><path d="M185,454 L184,444 L182,434 L174,426 L178,414"/><path d="M154,503 L159,487 L162,473 L168,461 L185,454 L196,446 L206,435"/><path d="M213,426 L220,421 L226,416 L236,416 L244,417 L251,415"/><path d="M175,478 L187,471 L198,457 L203,444 L213,426 L214,408"/><path d="M0,520 L35,523 L66,509 L100,495 L123,500 L154,503 L175,478 L207,480"/><path d="M78,499 L83,496 L87,494 L90,488 L92,480 L94,475 L96,468"/><path d="M119,504 L122,495 L128,486 L136,479 L145,474"/><path d="M133,510 L140,512 L146,513 L150,517 L153,521 L159,525 L166,526 L170,532"/><path d="M143,506 L146,499 L147,493 L148,486 L151,482 L156,479 L162,477"/><path d="M63,501 L78,499 L92,500 L107,507 L119,504 L133,510 L143,506 L155,500"/><path d="M188,435 L209,439 L226,438 L238,447 L252,459 L270,456"/><path d="M0,520 L24,511 L63,501 L94,493 L127,484 L155,454 L188,435"/><path d="M27,414 L31,416 L35,418 L41,419 L43,423 L47,423 L53,425 L59,426"/><path d="M89,403 L88,394 L93,386 L93,378 L98,373 L105,366"/><path d="M17,422 L27,414 L39,408 L53,404 L62,404 L76,403 L89,403 L96,395"/><path d="M47,352 L54,354 L59,353 L64,352 L71,354 L76,355 L81,354"/><path d="M112,332 L118,334 L126,333 L130,337 L137,339 L142,340 L149,340"/><path d="M31,369 L47,352 L76,354 L87,342 L112,332"/><path d="M0,520 L-5,484 L5,452 L17,422 L20,401 L31,369 L25,334 L47,307"/><path d="M564,31 L558,44 L550,59 L545,73 L551,85 L558,97"/><path d="M484,52 L480,56 L474,58 L472,63 L469,67 L465,70 L460,74"/><path d="M422,51 L416,58 L411,64 L407,72 L401,77"/><path d="M506,63 L484,52 L466,57 L446,52 L422,51"/><path d="M600,0 L583,10 L564,31 L546,41 L527,50 L506,63 L479,67 L469,93"/><path d="M567,40 L565,45 L565,49 L560,52 L559,58 L557,64 L557,68 L556,74"/><path d="M553,46 L550,50 L547,54 L543,58 L543,62 L543,67 L541,71 L538,76"/><path d="M520,57 L515,63 L512,70 L509,73 L507,77 L506,83"/><path d="M588,36 L567,40 L553,46 L536,56 L520,57"/><path d="M528,127 L521,125 L518,120 L511,116 L507,111 L502,109"/><path d="M514,124 L509,122 L505,122 L502,119 L497,117 L495,113 L490,112 L487,109"/><path d="M569,132 L550,130 L528,127 L514,124 L498,139"/><path d="M600,0 L588,36 L582,75 L581,103 L569,132 L534,157"/><path d="M425,27 L422,20 L418,14 L411,7 L405,-1"/><path d="M482,50 L464,48 L453,46 L440,38 L425,27 L409,20"/><path d="M418,75 L412,74 L407,71 L401,72 L397,71 L393,72 L387,70 L383,71"/><path d="M414,93 L417,100 L414,110 L414,116 L416,126"/><path d="M410,108 L410,112 L413,116 L416,120 L419,125 L418,130 L421,135 L420,139"/><path d="M434,58 L418,75 L414,93 L410,108 L396,129"/><path d="M600,0 L570,8 L544,26 L527,31 L509,51 L482,50 L460,45 L434,58"/>
-      </svg>
-      <p class="bubble">Sistemas em uso de verdade!</p>
-    </div>
-    <div class="panel p-name speed tilt-r">
-      <h1>Israel</h1>
-      <p class="role">Dev <span class="nowrap">front-end</span> em Brasília</p>
-    </div>
-    <div class="panel p-intro">
-      <p class="lead">Faço sites, sistemas e apps que estão em uso de verdade, de uma distribuidora de alimentos a uma clínica de psicologia.</p>
-      <p class="sub">Sou formado em Análise e Desenvolvimento de Sistemas e trabalho com React, TypeScript e React Native. Busco uma vaga de dev <span class="nowrap">front-end</span> júnior, remota ou híbrida no DF.</p>
+<nav class="nav" aria-label="Navegação principal">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span>AZAF3<b>.dev</b></span></a>
+    <ul><li><a href="#inicio">Início</a></li><li><a href="#sobre">Sobre mim</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#outros">Outros projetos</a></li><li><a href="#contato">Contato</a></li></ul>
+    <a class="nav-gh" href="https://github.com/Azaf3" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <img class="hero-brush" src="img/brush-hero.webp" alt="" aria-hidden="true">
+  <img class="hero-corner" src="img/brush-corner.webp" alt="" aria-hidden="true">
+  <img class="hero-photo" src="img/israel-gold.webp" alt="Israel trabalhando no computador" width="700" height="515">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Desenvolvedor front-end</p>
+      <h1>Israel Azafe</h1>
+      <p class="tagline">Desenvolvedor de sistemas e soluções digitais</p>
+      <div class="bar"></div>
+      <p class="lead">Construo sites, sistemas e aplicações web que resolvem problemas reais e estão em uso de verdade, de uma distribuidora de alimentos a uma clínica de psicologia.</p>
       <div class="actions">
-        <a class="btn btn-main" href="#projetos">Ver os projetos</a>
-        <a class="btn" href="https://www.linkedin.com/in/israelazafe/" target="_blank" rel="noopener">Falar comigo no LinkedIn</a>
+        <a class="btn btn-gold" href="#projetos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Ver meus projetos<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/israelazafe/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>Conectar no LinkedIn</a>
       </div>
     </div>
   </div>
 </header>
 
-<section class="about">
+<section id="sobre">
   <div class="wrap about-grid">
-    <h2>Sobre mim</h2>
     <div>
-      <p class="about-text">Cada projeto aqui nasceu de um problema concreto: pedidos de uma distribuidora, o financeiro dessa mesma empresa, a busca por psicólogos, o cuidado pastoral de uma igreja. Cuidei de cada um do primeiro commit ao deploy e mantenho os que estão em uso.</p>
-      <dl class="facts">
-        <div><dt>Base</dt><dd>Brasília, DF</dd></div>
-        <div><dt>Formação</dt><dd>Análise e Desenvolvimento de Sistemas (UNICEPLAC) e Marketing</dd></div>
-        <div><dt>Stack</dt><dd>React, TypeScript, React Native, Node.js, Supabase</dd></div>
-        <div><dt>Método</dt><dd>Curso de Scrum Master, aplicado nas entregas</dd></div>
-        <div><dt>Procurando</dt><dd>Vaga de front-end júnior, remota ou híbrida</dd></div>
-      </dl>
+      <p class="eyebrow">Sobre mim</p>
+      <div class="about-title"><h2>Desenvolvimento com propósito e resultado</h2></div>
+      <p class="about-text">Sou formado em Análise e Desenvolvimento de Sistemas e tenho projetos reais para empresas, clínicas, instituições e serviços locais. Cuidei de cada um do primeiro commit ao deploy e mantenho os que estão em uso. Busco uma vaga de dev <span class="nowrap">front-end</span> júnior, remota ou híbrida no DF.</p>
     </div>
+    <dl class="facts">
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><dt>Base</dt><dd>Brasília, DF</dd></div>
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><dt>Formação</dt><dd>Análise e Desenvolvimento de Sistemas (UNICEPLAC) e Marketing</dd></div>
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><dt>Stack</dt><dd>React, TypeScript, React Native, Node.js, Supabase</dd></div>
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><dt>Método</dt><dd>Curso de Scrum Master e práticas ágeis</dd></div>
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><dt>Procurando</dt><dd>Vaga de front-end júnior, remota ou híbrida</dd></div>
+    </dl>
   </div>
 </section>
 
-<main id="projetos">
-  <section class="ink featured">
-    <div class="wrap section-head">
-      <h2>Projetos em destaque</h2>
-      <p>Sistemas e sites que clientes e a minha empresa usam no dia a dia.</p>
+<main>
+  <section id="projetos">
+    <div class="wrap">
+      <div class="head-row">
+        <div><p class="eyebrow">Projetos em destaque</p><h2>Sistemas reais, em uso no dia a dia</h2></div>
+        <p class="head-note">Clique nas imagens pra ampliar</p>
+      </div>
+      <div class="grid-feat">
+        <article class="card" id="aba">
+          <a class="go" href="https://azaf3.github.io/aba/" target="_blank" rel="noopener" aria-label="Abrir o site: ABA Alimentos e Distribuição"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="shot"><img src="img/aba.jpg" alt="Tela inicial do site de pedidos da ABA no computador" loading="lazy" width="1120" height="700"><div class="mini"><img src="img/phone-aba.jpg" alt="Escolha de cestas básicas com preço fechado no celular" loading="lazy"></div></div>
+          <div class="card-body">
+            <div class="card-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg><h3>ABA Alimentos e Distribuição</h3></div>
+            <p class="desc">Sistema de pedidos com dois fluxos: cestas básicas com tamanho e preço fechado, ou compra sob demanda. Calcula o frete pelo CEP, gera orçamento em PDF e deixa o pedido pronto pra confirmar.</p>
+            
+            <ul class="stack"><li>JavaScript</li><li>BrasilAPI e ViaCEP</li><li>jsPDF</li><li>Geocoding</li><li>localStorage</li></ul>
+          </div>
+        </article>
+        <article class="card" id="aba-gestao">
+          <a class="go" href="https://github.com/Azaf3/aba-gcf" target="_blank" rel="noopener" aria-label="Ver o repositório: ABA Gestão"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="shot"><img src="img/gestao-dashboard.jpg" alt="Dashboard do ABA Gestão com receita, custos, lucro e margem" loading="lazy" width="1120" height="700"><div class="mini"><img src="img/gestao-celular.jpg" alt="Dashboard do ABA Gestão no celular" loading="lazy"></div></div>
+          <div class="card-body">
+            <div class="card-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><h3>ABA Gestão</h3></div>
+            <p class="desc">O sistema que cuida do financeiro e da operação da ABA: receita, custos, lucro e margem por período, pedidos com lucro calculado sozinho, quanto cada cliente deve, estoque com alerta de mínimo, custo das cestas e calculadora de lucro. Funciona no celular e no computador e continua funcionando sem internet, sincronizando quando a conexão volta.</p>
+            <div class="thumbs"><a href="img/gestao-pedidos.jpg" aria-label="Ampliar a tela de pedidos"><img src="img/gestao-pedidos.jpg" alt="Tela de pedidos do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-receber.jpg" aria-label="Ampliar a tela de contas a receber"><img src="img/gestao-receber.jpg" alt="Tela de contas a receber do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-estoque.jpg" aria-label="Ampliar a tela de estoque"><img src="img/gestao-estoque.jpg" alt="Tela de estoque do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-calculadora.jpg" aria-label="Ampliar a tela de calculadora de lucro"><img src="img/gestao-calculadora.jpg" alt="Tela de calculadora de lucro do ABA Gestão" loading="lazy" width="1120" height="700"></a></div><p class="note">Os prints usam dados fictícios.</p>
+            <ul class="stack"><li>JavaScript</li><li>Supabase</li><li>Auth e RLS</li><li>Modo offline</li><li>Gráficos</li></ul>
+          </div>
+        </article>
+        <article class="card" id="prevenire">
+          <a class="go" href="https://clinicaprevenire.com.br" target="_blank" rel="noopener" aria-label="Abrir o site: Clínica Prevenire"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="shot"><img src="img/prevenire.jpg" alt="Página inicial do site da Clínica Prevenire" loading="lazy" width="1120" height="700"><div class="mini"><img src="img/phone-prevenire.jpg" alt="Depoimentos de pacientes no celular" loading="lazy"></div></div>
+          <div class="card-body">
+            <div class="card-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><h3>Clínica Prevenire</h3></div>
+            <p class="desc">Site de uma clínica de psicologia: apresenta a equipe, resultados em números, depoimentos de pacientes e um contato sempre à mão pra marcar consulta.</p>
+            
+            <ul class="stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Design responsivo</li></ul>
+          </div>
+        </article>
+        <article class="card" id="evolutivo">
+          <a class="go" href="https://azaf3.github.io/instituto-evolutivo/" target="_blank" rel="noopener" aria-label="Abrir o site: Instituto Evolutivo de Educação"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="shot"><img src="img/evolutivo.jpg" alt="Áreas de pós-graduação no site do Instituto Evolutivo" loading="lazy" width="1120" height="700"><div class="mini"><img src="img/phone-evolutivo.jpg" alt="Cursos de saúde no celular" loading="lazy"></div></div>
+          <div class="card-body">
+            <div class="card-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><h3>Instituto Evolutivo de Educação</h3></div>
+            <p class="desc">Catálogo de pós-graduação e cursos organizados por área (saúde, direito, tecnologia, gestão), com carga horária, duração e um botão de interesse em cada curso.</p>
+            
+            <ul class="stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Catálogo dinâmico</li></ul>
+          </div>
+        </article>
+        <article class="card" id="acolhe">
+          <a class="go" href="https://github.com/Azaf3/acolhe-mobile" target="_blank" rel="noopener" aria-label="Ver o app mobile: Acolhe+"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="shot"><img src="img/acolhe-web.jpg" alt="Busca de profissionais na versão web do Acolhe+" loading="lazy" width="1120" height="700"><div class="mini"><img src="img/phone-acolhe.jpg" alt="Busca de profissionais no app Acolhe+" loading="lazy"></div></div>
+          <div class="card-body">
+            <div class="card-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><h3>Acolhe+</h3></div>
+            <p class="desc">Plataforma de apoio à saúde mental com app mobile e versão web usando a mesma API própria. Busca de profissionais por especialidade, filtros de preço e modalidade, agendamento de sessão e login com sessão persistente.</p>
+            <div class="more-links"><a href="https://github.com/Azaf3/acolhe-mobile" target="_blank" rel="noopener">App mobile</a><a href="https://github.com/Azaf3/acolhe-web" target="_blank" rel="noopener">Versão web</a><a href="https://github.com/Azaf3/acolhe-back" target="_blank" rel="noopener">API</a></div>
+            <ul class="stack"><li>React Native</li><li>Expo</li><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li></ul>
+          </div>
+        </article>
+      </div>
     </div>
-    
-    <article class="project" id="aba">
-      <div class="wrap project-grid">
-        <div class="project-text">
-          <p class="kind">Sistema de pedidos</p>
-          <h3>ABA Alimentos e Distribuição</h3>
-          <p class="desc">Sistema de pedidos com dois fluxos: cestas básicas com tamanho e preço fechado, ou compra sob demanda. Calcula o frete pelo CEP, gera orçamento em PDF e deixa o pedido pronto pra confirmar.</p>
-          
-          <ul class="stack"><li>JavaScript</li><li>BrasilAPI e ViaCEP</li><li>jsPDF</li><li>Geocoding</li><li>localStorage</li></ul>
-          <div class="links"><a class="link" href="https://azaf3.github.io/aba/" target="_blank" rel="noopener">Abrir o site</a></div>
-        </div>
-        <div class="project-media">
-          <div class="panel shot-main tilt-l"><img src="img/aba.jpg" alt="Tela inicial do site de pedidos da ABA no computador" loading="lazy" width="1120" height="700"></div>
-          <div class="panel shot-phone"><img src="img/phone-aba.jpg" alt="Escolha de cestas básicas com preço fechado no celular" loading="lazy"></div>
-        </div>
-      </div>
-    </article>
-    <article class="project flip" id="aba-gestao">
-      <div class="wrap project-grid">
-        <div class="project-text">
-          <p class="kind">Sistema interno de financeiro e operação</p>
-          <h3>ABA Gestão</h3>
-          <p class="desc">O sistema que cuida do financeiro e da operação da ABA: receita, custos, lucro e margem por período, pedidos com lucro calculado sozinho, quanto cada cliente deve, estoque com alerta de mínimo, custo das cestas e calculadora de lucro. Funciona no celular e no computador e continua funcionando sem internet, sincronizando quando a conexão volta.</p>
-          <div class="thumbs"><a href="img/gestao-pedidos.jpg" aria-label="Ampliar a tela de pedidos"><img src="img/gestao-pedidos.jpg" alt="Tela de pedidos do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-receber.jpg" aria-label="Ampliar a tela de contas a receber"><img src="img/gestao-receber.jpg" alt="Tela de contas a receber do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-estoque.jpg" aria-label="Ampliar a tela de estoque"><img src="img/gestao-estoque.jpg" alt="Tela de estoque do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-calculadora.jpg" aria-label="Ampliar a tela de calculadora de lucro"><img src="img/gestao-calculadora.jpg" alt="Tela de calculadora de lucro do ABA Gestão" loading="lazy" width="1120" height="700"></a></div><p class="note">Os prints usam dados fictícios.</p>
-          <ul class="stack"><li>JavaScript</li><li>Supabase</li><li>Auth e RLS</li><li>Modo offline</li><li>Gráficos</li></ul>
-          <div class="links"><a class="link" href="https://github.com/Azaf3/aba-gcf" target="_blank" rel="noopener">Ver o repositório</a></div>
-        </div>
-        <div class="project-media">
-          <div class="panel shot-main tilt-r"><img src="img/gestao-dashboard.jpg" alt="Dashboard do ABA Gestão com receita, custos, lucro e margem" loading="lazy" width="1120" height="700"></div>
-          <div class="panel shot-phone"><img src="img/gestao-celular.jpg" alt="Dashboard do ABA Gestão no celular" loading="lazy"></div>
-        </div>
-      </div>
-    </article>
-    <article class="project" id="prevenire">
-      <div class="wrap project-grid">
-        <div class="project-text">
-          <p class="kind">Site institucional de clínica de psicologia</p>
-          <h3>Clínica Prevenire</h3>
-          <p class="desc">Site de uma clínica de psicologia: apresenta a equipe, resultados em números, depoimentos de pacientes e um contato sempre à mão pra marcar consulta.</p>
-          
-          <ul class="stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Design responsivo</li></ul>
-          <div class="links"><a class="link" href="https://clinicaprevenire.com.br" target="_blank" rel="noopener">Abrir o site</a></div>
-        </div>
-        <div class="project-media">
-          <div class="panel shot-main tilt-l"><img src="img/prevenire.jpg" alt="Página inicial do site da Clínica Prevenire" loading="lazy" width="1120" height="700"></div>
-          <div class="panel shot-phone"><img src="img/phone-prevenire.jpg" alt="Depoimentos de pacientes no celular" loading="lazy"></div>
-        </div>
-      </div>
-    </article>
-    <article class="project flip" id="evolutivo">
-      <div class="wrap project-grid">
-        <div class="project-text">
-          <p class="kind">Catálogo de cursos</p>
-          <h3>Instituto Evolutivo de Educação</h3>
-          <p class="desc">Catálogo de pós-graduação e cursos organizados por área (saúde, direito, tecnologia, gestão), com carga horária, duração e um botão de interesse em cada curso.</p>
-          
-          <ul class="stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Catálogo dinâmico</li></ul>
-          <div class="links"><a class="link" href="https://azaf3.github.io/instituto-evolutivo/" target="_blank" rel="noopener">Abrir o site</a></div>
-        </div>
-        <div class="project-media">
-          <div class="panel shot-main tilt-r"><img src="img/evolutivo.jpg" alt="Áreas de pós-graduação no site do Instituto Evolutivo" loading="lazy" width="1120" height="700"></div>
-          <div class="panel shot-phone"><img src="img/phone-evolutivo.jpg" alt="Cursos de saúde no celular" loading="lazy"></div>
-        </div>
-      </div>
-    </article>
-    <article class="project" id="acolhe">
-      <div class="wrap project-grid">
-        <div class="project-text">
-          <p class="kind">App mobile e web de saúde mental</p>
-          <h3>Acolhe+</h3>
-          <p class="desc">Plataforma de apoio à saúde mental com app mobile e versão web usando a mesma API própria. Busca de profissionais por especialidade, filtros de preço e modalidade, agendamento de sessão e login com sessão persistente.</p>
-          
-          <ul class="stack"><li>React Native</li><li>Expo</li><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li></ul>
-          <div class="links"><a class="link" href="https://github.com/Azaf3/acolhe-mobile" target="_blank" rel="noopener">Ver o app mobile</a><a class="link" href="https://github.com/Azaf3/acolhe-web" target="_blank" rel="noopener">Ver a versão web</a><a class="link" href="https://github.com/Azaf3/acolhe-back" target="_blank" rel="noopener">Ver a API</a></div>
-        </div>
-        <div class="project-media">
-          <div class="panel shot-main tilt-l"><img src="img/acolhe-web.jpg" alt="Busca de profissionais na versão web do Acolhe+" loading="lazy" width="1120" height="700"></div>
-          <div class="panel shot-phone"><img src="img/phone-acolhe.jpg" alt="Busca de profissionais no app Acolhe+" loading="lazy"></div>
-        </div>
-      </div>
-    </article>
   </section>
 
-  <section class="more">
+  <section id="outros">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Outros projetos</h2>
-        <p>Apps e sites feitos pra uso real, alguns pra clientes e outros pra resolver problemas do meu dia a dia.</p>
+      <div class="head-row">
+        <div><p class="eyebrow">Outros projetos</p><h2>Outras soluções que também desenvolvi</h2></div>
       </div>
-      <div class="cards">
+      <div class="grid-more">
         <article class="card" id="igreja">
-          <div class="panel"><img src="img/igreja.jpg" alt="Tela inicial do app da Igreja Cristã Esperança" loading="lazy" width="1120" height="700"></div>
+          <a class="go" href="https://igrejacristaesperanca.com.br" target="_blank" rel="noopener" aria-label="Abrir o app: Igreja Cristã Esperança"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="shot"><img src="img/igreja.jpg" alt="Tela inicial do app da Igreja Cristã Esperança" loading="lazy" width="1120" height="700"></div>
           <div class="card-body">
-            <p class="kind">App de cuidado pastoral</p>
-            <h3>Igreja Cristã Esperança</h3>
+            <div class="card-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M10 4h4"/><path d="M18 22V11l-6-5-6 5v11"/><path d="M2 22h20"/><path d="M10 22v-4a2 2 0 0 1 4 0v4"/></svg><h3>Igreja Cristã Esperança</h3></div>
             <p class="desc">Acompanhamento de membros e visitantes, agenda da equipe, presença nos cultos, dízimos e pedidos de oração. Instalável no celular e preparado pra várias igrejas, cada uma vendo só os próprios dados.</p>
+            
             <ul class="stack"><li>React</li><li>TypeScript</li><li>Supabase</li><li>RLS</li><li>PWA</li></ul>
-            <a class="link" href="https://igrejacristaesperanca.com.br" target="_blank" rel="noopener">Abrir o app</a>
           </div>
         </article>
         <article class="card" id="forninho">
-          <div class="panel"><img src="img/forninho.jpg" alt="Tela inicial do site do chá revelação Quem tá no forninho" loading="lazy" width="1120" height="700"></div>
+          <a class="go" href="https://quemtanoforninho.com.br" target="_blank" rel="noopener" aria-label="Abrir o site: Quem tá no forninho?"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="shot"><img src="img/forninho.jpg" alt="Tela inicial do site do chá revelação Quem tá no forninho" loading="lazy" width="1120" height="700"></div>
           <div class="card-body">
-            <p class="kind">Site de chá revelação com painel</p>
-            <h3>Quem tá no forninho?</h3>
+            <div class="card-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><h3>Quem tá no forninho?</h3></div>
             <p class="desc">Contagem regressiva, confirmação de presença, palpite menina ou menino, lista de presentes com Pix e um painel com login pros organizadores.</p>
+            
             <ul class="stack"><li>HTML, CSS e JS</li><li>Supabase</li><li>Auth</li><li>Domínio próprio</li></ul>
-            <a class="link" href="https://quemtanoforninho.com.br" target="_blank" rel="noopener">Abrir o site</a>
           </div>
         </article>
         <article class="card" id="caderno">
-          <div class="panel"><img src="img/caderno.jpg" alt="Tabela do Caderno de Preços comparando supermercados" loading="lazy" width="1120" height="700"></div>
+          <a class="go" href="https://github.com/Azaf3/barataomarket" target="_blank" rel="noopener" aria-label="Ver o repositório: Caderno de Preços"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="shot"><img src="img/caderno.jpg" alt="Tabela do Caderno de Preços comparando supermercados" loading="lazy" width="1120" height="700"></div>
           <div class="card-body">
-            <p class="kind">Comparador de preços</p>
-            <h3>Caderno de Preços</h3>
+            <div class="card-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l8.59-8.59a1 1 0 0 0 0-1.41Z"/><path d="M7 7h.01"/></svg><h3>Caderno de Preços</h3></div>
             <p class="desc">Tabela pra comparar preços entre supermercados enquanto se lê os encartes. Mostra onde cada produto está mais barato, guarda o histórico de preços e exporta tudo em CSV.</p>
+            
             <ul class="stack"><li>JavaScript</li><li>localStorage</li><li>Exportação CSV</li></ul>
-            <a class="link" href="https://github.com/Azaf3/barataomarket" target="_blank" rel="noopener">Ver o repositório</a>
           </div>
         </article>
         <article class="card" id="pulpito">
-          <div class="panel"><img src="img/pulpito.jpg" alt="Página inicial do site do livro O Púlpito em Ruínas" loading="lazy" width="1120" height="700"></div>
+          <a class="go" href="https://andersonrodriguess.com.br" target="_blank" rel="noopener" aria-label="Abrir o site: O Púlpito em Ruínas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="shot"><img src="img/pulpito.jpg" alt="Página inicial do site do livro O Púlpito em Ruínas" loading="lazy" width="1120" height="700"></div>
           <div class="card-body">
-            <p class="kind">Site de lançamento de livro</p>
-            <h3>O Púlpito em Ruínas</h3>
+            <div class="card-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></svg><h3>O Púlpito em Ruínas</h3></div>
             <p class="desc">Site de lançamento de livro pra um autor: apresentação da obra e do autor, formatos à venda, pedido com pagamento por Pix e painel com login pra acompanhar os pedidos e imprimir etiquetas de envio.</p>
+            
             <ul class="stack"><li>HTML, CSS e JS</li><li>Supabase</li><li>Pix</li><li>Domínio próprio</li></ul>
-            <a class="link" href="https://andersonrodriguess.com.br" target="_blank" rel="noopener">Abrir o site</a>
           </div>
         </article>
         <article class="card" id="explicai">
-          <div class="panel"><img src="img/explicai.jpg" alt="Tela inicial do Explicaí com a lista de conceitos" loading="lazy" width="1120" height="700"></div>
+          <a class="go" href="https://azaf3.github.io/explicai/" target="_blank" rel="noopener" aria-label="Abrir o Explicaí: Explicaí"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="shot"><img src="img/explicai.jpg" alt="Tela inicial do Explicaí com a lista de conceitos" loading="lazy" width="1120" height="700"></div>
           <div class="card-body">
-            <p class="kind">Estudo de programação com IA</p>
-            <h3>Explicaí</h3>
+            <div class="card-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg><h3>Explicaí</h3></div>
             <p class="desc">Você explica um conceito de programação com as suas palavras e a IA corrige em cima do seu texto: aponta o que ajustar, faz perguntas pra completar o raciocínio e monta um mapa do conceito.</p>
+            
             <ul class="stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>API do Gemini e do Claude</li><li>Vitest</li></ul>
-            <a class="link" href="https://azaf3.github.io/explicai/" target="_blank" rel="noopener">Abrir o Explicaí</a>
           </div>
         </article>
         <article class="card" id="primeiro-deploy">
-          <div class="panel"><img src="img/primeiro-deploy.jpg" alt="Página inicial da plataforma Primeiro Deploy" loading="lazy" width="1120" height="700"></div>
+          <a class="go" href="https://azaf3.github.io/primeiro-deploy/" target="_blank" rel="noopener" aria-label="Abrir a plataforma: Primeiro Deploy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="shot"><img src="img/primeiro-deploy.jpg" alt="Página inicial da plataforma Primeiro Deploy" loading="lazy" width="1120" height="700"></div>
           <div class="card-body">
-            <p class="kind">Plataforma de ensino</p>
-            <h3>Primeiro Deploy</h3>
+            <div class="card-top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><h3>Primeiro Deploy</h3></div>
             <p class="desc">Ensino de programação pra iniciantes: 20 aulas, exercícios de JavaScript corrigidos automaticamente num Web Worker isolado, progresso por usuário e certificado no final da trilha.</p>
+            
             <ul class="stack"><li>React</li><li>TypeScript</li><li>Firebase</li><li>Web Worker</li></ul>
-            <a class="link" href="https://azaf3.github.io/primeiro-deploy/" target="_blank" rel="noopener">Abrir a plataforma</a>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contato">
+    <div class="wrap">
+      <div class="band">
+        <img class="band-brush" src="img/brush-band.webp" alt="" aria-hidden="true">
+        <h2>Vamos<br>conversar?</h2>
+        <p>Estou buscando uma vaga de dev <span class="nowrap">front-end</span> júnior, remota ou híbrida em Brasília. Se o meu perfil combina com o que a sua equipe procura, é só chamar.</p>
+        <a class="btn btn-gold" href="mailto:azaf3.dev@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Enviar mensagem<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="ink contact" id="contato">
+<footer class="foot">
   <div class="wrap">
-    <h2>Vamos conversar?</h2>
-    <p class="contact-sub">Estou buscando uma vaga de dev front-end júnior, remota ou híbrida em Brasília. Se o meu perfil combina com o que a sua equipe procura, é só chamar.</p>
-    <ul class="contact-list">
-      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/israelazafe/" target="_blank" rel="noopener">in/israelazafe</a></li>
-      <li><span>E-mail</span><a href="mailto:azaf3.dev@gmail.com">azaf3.dev@gmail.com</a></li>
-      <li><span>GitHub</span><a href="https://github.com/Azaf3" target="_blank" rel="noopener">github.com/Azaf3</a></li>
-      <li><span>WhatsApp</span><a href="https://wa.me/5561986239797" target="_blank" rel="noopener">(61) 98623-9797</a></li>
-    </ul>
+    <a class="logo" href="#inicio"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span>AZAF3<b>.dev</b></span></a>
+    <ul><li><a href="#inicio">Início</a></li><li><a href="#sobre">Sobre mim</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#outros">Outros projetos</a></li><li><a href="#contato">Contato</a></li></ul>
+    <div class="social">
+      <a href="https://github.com/Azaf3" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+      <a href="https://www.linkedin.com/in/israelazafe/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg></a>
+      <a href="https://wa.me/5561986239797" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+    </div>
+    <p class="contact-line">E-mail: <a href="mailto:azaf3.dev@gmail.com">azaf3.dev@gmail.com</a> · WhatsApp: <a href="https://wa.me/5561986239797">(61) 98623-9797</a></p>
   </div>
 </footer>
 
@@ -455,75 +427,6 @@ h2::after{
 </div>
 
 <script>
-  // Topo: tempestade com destroços de tinta, brasas vermelhas e um relâmpago de vez em quando
-  (function(){
-    const hero = document.querySelector('.hero');
-    const c = document.getElementById('embers');
-    const flash = hero.querySelector('.flash');
-    const ctx = c.getContext('2d');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = 0, h = 0, parts = [], running = false, last = 0, nextBolt = Infinity, bolt = null;
-    function size(){
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = hero.clientWidth; h = hero.clientHeight;
-      c.width = w * dpr; c.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(w * h / 14000);
-      parts = [];
-      for(let i = 0; i < n; i++) parts.push(make(true));
-    }
-    function make(anywhere){
-      const ember = Math.random() < 0.3;
-      return {
-        ember, x: Math.random() * w, y: anywhere ? Math.random() * h : h + 10,
-        s: ember ? 1 + Math.random() * 1.6 : 2 + Math.random() * 6,
-        vx: 8 + Math.random() * 22, vy: -(ember ? 18 + Math.random() * 30 : 6 + Math.random() * 18),
-        r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 2, a: 0.35 + Math.random() * 0.5
-      };
-    }
-    function drawBolt(){
-      ctx.save();
-      ctx.strokeStyle = 'rgba(220,230,255,' + bolt.life + ')';
-      ctx.lineWidth = 1.4; ctx.shadowColor = 'rgba(200,215,255,0.9)'; ctx.shadowBlur = 12;
-      ctx.beginPath(); ctx.moveTo(bolt.pts[0][0], bolt.pts[0][1]);
-      bolt.pts.forEach(p => ctx.lineTo(p[0], p[1]));
-      ctx.stroke(); ctx.restore();
-    }
-    function strike(){
-      let x = w * (Math.random() < 0.5 ? 0.08 + Math.random() * 0.2 : 0.72 + Math.random() * 0.2), y = 0;
-      const pts = [[x, y]];
-      while(y < h * 0.45){ y += 14 + Math.random() * 22; x += (Math.random() - 0.5) * 34; pts.push([x, y]); }
-      bolt = {pts, life: 1};
-      flash.style.setProperty('--fx', (pts[0][0] / w * 100) + '%');
-      flash.animate([{opacity:0}, {opacity:1, offset:0.1}, {opacity:0.2, offset:0.3}, {opacity:0.8, offset:0.4}, {opacity:0}], {duration:900});
-    }
-    function frame(t){
-      if(!running) return;
-      const dt = Math.min((t - last) / 1000 || 0, 0.05); last = t;
-      ctx.clearRect(0, 0, w, h);
-      for(const p of parts){
-        p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
-        if(p.y < -20 || p.x > w + 20){ Object.assign(p, make(false), {x: Math.random() * w * 0.9 - w * 0.1}); }
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = p.a;
-        if(p.ember){ ctx.fillStyle = '#FF3B3B'; ctx.shadowColor = '#E3262F'; ctx.shadowBlur = 8; ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.28); ctx.fill(); }
-        else { ctx.fillStyle = '#05070A'; ctx.beginPath(); ctx.moveTo(-p.s, -p.s * 0.4); ctx.lineTo(p.s * 0.6, -p.s * 0.7); ctx.lineTo(p.s, p.s * 0.5); ctx.lineTo(-p.s * 0.3, p.s * 0.6); ctx.closePath(); ctx.fill(); }
-        ctx.restore();
-      }
-      nextBolt -= dt * 1000;
-      if(nextBolt <= 0){ strike(); nextBolt = 6000 + Math.random() * 7000; }
-      if(bolt){ drawBolt(); bolt.life -= dt * 2.2; if(bolt.life <= 0) bolt = null; }
-      requestAnimationFrame(frame);
-    }
-    size();
-    window.addEventListener('resize', () => { size(); if(still) frame(0); });
-    if(still){ running = true; frame(0); running = false; return; }
-    new IntersectionObserver(es => {
-      const on = es[0].isIntersecting;
-      if(on && !running){ running = true; last = performance.now(); requestAnimationFrame(frame); }
-      running = on;
-    }).observe(hero);
-  })();
-
   // Galeria: as imagens de cada projeto abrem no próprio site, com setas pra passar
   (function(){
     const lb = document.getElementById('lb');
@@ -534,8 +437,8 @@ h2::after{
     const btnClose = lb.querySelector('.lb-close');
     let group = [], idx = 0, lastFocus = null;
 
-    document.querySelectorAll('.project, .card').forEach(g => {
-      const imgs = [...g.querySelectorAll('.shot-main img, .shot-phone img, .thumbs img, .card .panel img')];
+    document.querySelectorAll('.card').forEach(g => {
+      const imgs = [...g.querySelectorAll('.shot > img, .shot .mini img, .thumbs img')];
       imgs.forEach((img, i) => {
         const target = img.closest('.thumbs a') || img;
         target.classList.add('zoomable');
