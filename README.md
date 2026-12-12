@@ -11,8 +11,15 @@ Meu portfólio: sites, sistemas e apps que estão em uso de verdade, com o probl
 - **ABA Alimentos e Distribuição:** sistema de pedidos com frete por CEP, orçamento em PDF e envio pelo WhatsApp
 - **Clínica Prevenire:** site institucional em React
 - **Instituto Evolutivo de Educação:** catálogo de cursos em React
-- **Acolhe+:** app de saúde mental em React Native + Expo, com API em Node.js
+- **Acolhe+:** plataforma de saúde mental com app em React Native + Expo, versão web em React + TypeScript e API em Node.js
+
+Mais projetos, em cards com print de cada um:
+
+- **Explicaí:** estudo de programação com correção feita por IA
+- **Igreja Cristã Esperança:** app de cuidado pastoral (React, TypeScript, Supabase, PWA)
+- **Quem tá no forninho?:** site do chá revelação com painel dos organizadores
+- **Caderno de Preços:** comparador de preços entre supermercados
 
 ## Stack
 
-HTML, CSS e JavaScript puro num arquivo só, sem framework e sem build. Publicado no GitHub Pages, com imagem de prévia (Open Graph) pra quando o link é compartilhado.
+HTML, CSS e JavaScript puro num arquivo só, sem framework e sem build. Os prints dos projetos ficam na pasta `img/`. Publicado no GitHub Pages, com imagem de prévia (Open Graph) pra quando o link é compartilhado.
