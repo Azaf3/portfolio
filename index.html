@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://azaf3.github.io/portfolio/">
 <meta property="og:title" content="Israel Azafe · Dev front-end em Brasília">
 <meta property="og:description" content="Israel Azafe, dev front-end júnior em Brasília/DF. React, TypeScript e React Native, com projetos em uso de verdade.">
-<meta property="og:image" content="https://azaf3.github.io/portfolio/og-capa-escura.jpg">
+<meta property="og:image" content="https://azaf3.github.io/portfolio/og-capa-led.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -161,6 +161,73 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
 .lb-close{right:24px; top:24px;}
 .lb.single .lb-prev, .lb.single .lb-next{display:none;}
 
+
+/* ---------- Beleza visual ---------- */
+.hero{position:relative; overflow:hidden; isolation:isolate;}
+.hero::before{
+  content:''; position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 30% 20%, #000 20%, transparent 75%); mask-image:radial-gradient(ellipse 70% 80% at 30% 20%, #000 20%, transparent 75%);
+}
+.glow{position:absolute; z-index:-1; border-radius:50%; pointer-events:none; filter:blur(70px);}
+.glow-a{width:520px; height:520px; right:-80px; top:40px; background:radial-gradient(circle, rgba(139,220,46,0.30), transparent 70%);}
+.glow-b{width:420px; height:420px; left:-160px; top:-160px; background:radial-gradient(circle, rgba(139,220,46,0.12), transparent 70%);}
+.photo{padding:2px; border-radius:26px; background:linear-gradient(140deg, #8BDC2E 0%, rgba(139,220,46,0.15) 35%, rgba(255,255,255,0.06) 60%, #8BDC2E 100%); box-shadow:0 30px 90px -30px rgba(139,220,46,0.55);}
+.photo img{border-radius:24px; box-shadow:none;}
+.float{
+  position:absolute; z-index:2; display:flex; align-items:center; gap:10px;
+  padding:10px 14px; border-radius:14px;
+  background:rgba(28,28,28,0.88); border:1px solid var(--line);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  box-shadow:var(--shadow); font-size:14px; font-weight:600;
+  animation:bob 6s ease-in-out infinite alternate;
+}
+.float img{width:26px; height:26px;}
+.float small{display:block; font-weight:500; color:var(--muted); font-size:12.5px;}
+.float-1{top:26px; left:-34px;}
+.float-2{top:42%; right:-28px; animation-delay:-3s;}
+@keyframes bob{from{transform:translateY(-6px);} to{transform:translateY(6px);}}
+.photo figcaption{z-index:2;}
+.photo figcaption b{display:flex; align-items:center; gap:8px;}
+
+.marquee{margin-top:60px; position:relative; overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);}
+.track{display:flex; gap:14px; width:max-content; animation:slide 38s linear infinite;}
+.marquee:hover .track{animation-play-state:paused;}
+.tech{display:flex; align-items:center; gap:10px; padding:10px 16px; border:1px solid var(--line); border-radius:12px; background:var(--bg-alt); font-size:15px; font-weight:600; white-space:nowrap;}
+.tech img{width:24px; height:24px;}
+.mono{filter:invert(1);}
+@keyframes slide{to{transform:translateX(calc(-50% - 7px));}}
+
+.kicker{display:inline-flex; align-items:center; gap:10px;}
+.kicker::before{content:''; width:22px; height:2px; border-radius:2px; background:var(--brand); box-shadow:0 0 10px rgba(139,220,46,0.8);}
+.section.alt{background:radial-gradient(ellipse 50% 40% at 100% 0%, rgba(139,220,46,0.06), transparent 70%), var(--bg-alt);}
+.media::before{content:''; position:absolute; inset:10% 6% 18%; z-index:-1; background:radial-gradient(ellipse, rgba(139,220,46,0.28), transparent 70%); filter:blur(40px); opacity:0.7; transition:opacity 0.3s;}
+.media{isolation:isolate;}
+.project:hover .media::before{opacity:1;}
+.browser{transition:transform 0.3s, border-color 0.3s;}
+.project:hover .browser{transform:translateY(-4px); border-color:rgba(139,220,46,0.45);}
+.card:hover{border-color:rgba(139,220,46,0.45); box-shadow:0 20px 50px -24px rgba(139,220,46,0.35);}
+.card .shot{overflow:hidden;}
+.card .shot img{transition:transform 0.5s;}
+.card:hover .shot img{transform:scale(1.04);}
+.contact{position:relative; overflow:hidden; isolation:isolate;}
+.contact::before{content:''; position:absolute; left:50%; top:30%; width:640px; height:360px; transform:translateX(-50%); z-index:-1; background:radial-gradient(ellipse, rgba(139,220,46,0.18), transparent 70%); filter:blur(40px);}
+
+@media (max-width:960px){
+  .float-1{left:-8px;}
+  .float-2{right:-8px;}
+  .glow-a{right:-200px; top:auto; bottom:0;}
+}
+@media (max-width:620px){
+  .float{padding:8px 11px; font-size:13px;}
+  .float img{width:22px; height:22px;}
+  .float small{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .track, .float{animation:none !important;}
+}
+
 @media (max-width:960px){
   .nav ul{display:none;}
   .nav .btn{margin-left:auto;}
@@ -209,6 +276,8 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
 </nav>
 
 <header class="hero">
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -224,10 +293,12 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
       </div>
       <figure class="photo">
         <img src="img/israel-foto.jpg" alt="Israel trabalhando no computador" width="900" height="927">
+        <div class="float float-1" aria-hidden="true"><img src="img/tech/react.svg" alt="" width="26" height="26"><span>React<small>web e mobile</small></span></div>
+        <div class="float float-2" aria-hidden="true"><img src="img/tech/typescript.svg" alt="" width="26" height="26"><span>TypeScript<small>tipado do começo</small></span></div>
         <figcaption><b>11 projetos publicados</b>sites, sistemas e apps</figcaption>
       </figure>
     </div>
-    <ul class="tools" aria-label="Tecnologias"><li>React</li><li>TypeScript</li><li>JavaScript</li><li>React Native</li><li>Node.js</li><li>Supabase</li><li>HTML e CSS</li><li>Git</li></ul>
+    <div class="marquee" aria-label="Tecnologias que uso"><div class="track"><span class="tech"><img src="img/tech/react.svg" alt="" width="24" height="24">React</span><span class="tech"><img src="img/tech/typescript.svg" alt="" width="24" height="24">TypeScript</span><span class="tech"><img src="img/tech/javascript.svg" alt="" width="24" height="24">JavaScript</span><span class="tech"><img src="img/tech/react.svg" alt="" width="24" height="24">React Native</span><span class="tech"><img src="img/tech/nodejs.svg" alt="" width="24" height="24">Node.js</span><span class="tech"><img src="img/tech/supabase.svg" alt="" width="24" height="24">Supabase</span><span class="tech"><img src="img/tech/vitejs.svg" alt="" width="24" height="24">Vite</span><span class="tech"><img src="img/tech/tailwindcss.svg" alt="" width="24" height="24">Tailwind CSS</span><span class="tech"><img src="img/tech/firebase.svg" alt="" width="24" height="24">Firebase</span><span class="tech"><img src="img/tech/expo.svg" alt="" class="mono" width="24" height="24">Expo</span><span class="tech"><img src="img/tech/express.svg" alt="" class="mono" width="24" height="24">Express</span><span class="tech"><img src="img/tech/html5.svg" alt="" width="24" height="24">HTML</span><span class="tech"><img src="img/tech/css3.svg" alt="" width="24" height="24">CSS</span><span class="tech"><img src="img/tech/git.svg" alt="" width="24" height="24">Git</span><span class="tech" aria-hidden="true"><img src="img/tech/react.svg" alt="" width="24" height="24">React</span><span class="tech" aria-hidden="true"><img src="img/tech/typescript.svg" alt="" width="24" height="24">TypeScript</span><span class="tech" aria-hidden="true"><img src="img/tech/javascript.svg" alt="" width="24" height="24">JavaScript</span><span class="tech" aria-hidden="true"><img src="img/tech/react.svg" alt="" width="24" height="24">React Native</span><span class="tech" aria-hidden="true"><img src="img/tech/nodejs.svg" alt="" width="24" height="24">Node.js</span><span class="tech" aria-hidden="true"><img src="img/tech/supabase.svg" alt="" width="24" height="24">Supabase</span><span class="tech" aria-hidden="true"><img src="img/tech/vitejs.svg" alt="" width="24" height="24">Vite</span><span class="tech" aria-hidden="true"><img src="img/tech/tailwindcss.svg" alt="" width="24" height="24">Tailwind CSS</span><span class="tech" aria-hidden="true"><img src="img/tech/firebase.svg" alt="" width="24" height="24">Firebase</span><span class="tech" aria-hidden="true"><img src="img/tech/expo.svg" alt="" class="mono" width="24" height="24">Expo</span><span class="tech" aria-hidden="true"><img src="img/tech/express.svg" alt="" class="mono" width="24" height="24">Express</span><span class="tech" aria-hidden="true"><img src="img/tech/html5.svg" alt="" width="24" height="24">HTML</span><span class="tech" aria-hidden="true"><img src="img/tech/css3.svg" alt="" width="24" height="24">CSS</span><span class="tech" aria-hidden="true"><img src="img/tech/git.svg" alt="" width="24" height="24">Git</span></div></div>
   </div>
 </header>
 
