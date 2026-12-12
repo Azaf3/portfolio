@@ -16,7 +16,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1218" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317804F'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EIA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238BDC2E'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%230F1A04' text-anchor='middle'%3EIA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,16 +27,18 @@
   --text:#14171F;
   --muted:#5A6273;
   --line:#E3E6EC;
-  --accent:#17804F;
-  --accent-soft:#E6F4EC;
-  --ok:#22A35F;
+  --accent:#3F7A0C;
+  --accent-soft:#EEF8DF;
+  --brand:#8BDC2E;
+  --on-brand:#0F1A04;
+  --ok:#7ACC22;
   --shadow:0 18px 40px -24px rgba(20,23,31,0.35);
   --font:'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#0F1218; --bg-alt:#151A22; --text:#E9ECF2; --muted:#9AA3B5; --line:#262D3A;
-    --accent:#5CD49A; --accent-soft:#14301F; --ok:#5CD49A;
+    --accent:#9BE33F; --accent-soft:#1A2A0C; --brand:#8BDC2E; --on-brand:#0F1A04; --ok:#9BE33F;
     --shadow:0 18px 40px -24px rgba(0,0,0,0.8);
   }
 }
@@ -61,8 +63,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
 .nav ul a{text-decoration:none; font-size:15px; color:var(--muted); font-weight:500;}
 .nav ul a:hover{color:var(--text);}
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:10px; font-weight:600; font-size:15.5px; text-decoration:none; border:1px solid transparent; transition:background 0.15s, border-color 0.15s, transform 0.15s;}
-.btn-primary{background:var(--accent); color:#fff;}
-@media (prefers-color-scheme:dark){ .btn-primary{color:#0F1218;} }
+.btn-primary{background:var(--brand); color:var(--on-brand); box-shadow:0 8px 22px -10px rgba(139,220,46,0.9);}
 .btn-primary:hover{transform:translateY(-1px); filter:brightness(1.06);}
 .btn-ghost{border-color:var(--line); color:var(--text); background:var(--bg);}
 .btn-ghost:hover{border-color:var(--muted);}
@@ -114,7 +115,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
 .links{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
 .thumbs{display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:20px; max-width:430px;}
 .thumbs a{display:block; border-radius:8px; overflow:hidden; border:1px solid var(--line);}
-.thumbs a:hover{border-color:var(--accent);}
+.thumbs a:hover{border-color:var(--brand);}
 .thumbs img{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top left;}
 .note{margin-top:6px; font-size:13.5px; color:var(--muted);}
 
@@ -230,7 +231,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
         </div>
       </div>
       <figure class="photo">
-        <img src="img/israel.jpg" alt="Israel trabalhando no computador" width="900" height="927">
+        <img src="img/israel-foto.jpg" alt="Israel trabalhando no computador" width="900" height="927">
         <figcaption><b>11 projetos publicados</b>sites, sistemas e apps</figcaption>
       </figure>
     </div>
