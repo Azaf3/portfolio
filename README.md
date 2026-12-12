@@ -16,7 +16,7 @@ Meu portfólio: sites, sistemas e apps que estão em uso de verdade, com o probl
 
 Mais projetos, em cards com print de cada um:
 
-- **Igreja Cristã Esperança:** app de cuidado pastoral (React, TypeScript, Supabase, PWA)
+- **Igreja Cristã Esperança:** app de cuidado pastoral (React, TypeScript, Supabase, PWA), com demonstração completa em `igreja-demo/`
 - **Quem tá no forninho?:** site do chá revelação com painel dos organizadores
 - **Caderno de Preços:** comparador de preços entre supermercados
 - **O Púlpito em Ruínas:** site de lançamento de livro com pedido por Pix e painel do autor
