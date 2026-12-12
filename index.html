@@ -13,220 +13,152 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#06080B">
+<meta name="theme-color" content="#141416">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306080B'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23EEF1F4' stroke-opacity='.5'/%3E%3Cpath d='M16 7v18M11 12h10' stroke='%23E3262F' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Knewave&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#0E141C;
-  --slate:#18222E;
-  --ink:#06080B;
-  --mist:#93A0AE;
-  --bone:#EEF1F4;
-  --blood:#E3262F;
-  --line:rgba(238,241,244,0.14);
-  --line-strong:rgba(238,241,244,0.3);
-  --serif:'Cinzel', 'Times New Roman', serif;
+  --paper:#141416;
+  --paper-2:#1C1C20;
+  --ink:#050506;
+  --bone:#F2F0EA;
+  --gray:#A6A6AE;
+  --red:#E0242C;
+  --line:rgba(242,240,234,0.16);
+  --brush:'Knewave', 'Impact', sans-serif;
   --text:'Alegreya Sans', 'Segoe UI', sans-serif;
   --torn:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%2060%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C60%20L0%2C19%20L17%2C15%20L33%2C52%20L73%2C19%20L104%2C16%20L116%2C58%20L122%2C48%20L161%2C17%20L185%2C43%20L227%2C12%20L260%2C32%20L280%2C12%20L324%2C34%20L347%2C35%20L390%2C32%20L417%2C29%20L436%2C47%20L445%2C51%20L451%2C21%20L482%2C24%20L522%2C46%20L528%2C18%20L563%2C25%20L600%2C35%20L637%2C37%20L643%2C19%20L682%2C19%20L700%2C47%20L706%2C10%20L743%2C54%20L780%2C9%20L804%2C45%20L831%2C38%20L871%2C17%20L893%2C45%20L899%2C54%20L918%2C37%20L924%2C16%20L963%2C22%20L980%2C28%20L995%2C37%20L1001%2C16%20L1030%2C37%20L1036%2C32%20L1058%2C14%20L1089%2C28%20L1135%2C20%20L1156%2C46%20L1162%2C20%20L1204%2C32%20L1219%2C20%20L1234%2C57%20L1240%2C15%20L1256%2C35%20L1301%2C51%20L1336%2C44%20L1360%2C41%20L1366%2C50%20L1409%2C24%20L1440%2C38%20L1440%2C60%20Z%27/%3E%3C/svg%3E");
+  --tone:radial-gradient(circle, rgba(242,240,234,0.07) 1px, transparent 1.4px) 0 0 / 7px 7px;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
-html{
-  scroll-behavior:smooth; overflow-x:clip;
-  background:
-    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(147,160,174,0.22), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 0% 30%, rgba(147,160,174,0.10), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 100% 60%, rgba(147,160,174,0.08), transparent 70%),
-    var(--night);
-}
+html{scroll-behavior:smooth; overflow-x:clip; background:var(--tone), var(--paper);}
 body{color:var(--bone); font-family:var(--text); font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased;}
 img{display:block; max-width:100%; height:auto;}
 a{color:inherit;}
 ul{list-style:none;}
-h1,h2,h3{font-family:var(--serif); font-weight:600; line-height:1.15;}
+h1,h2,h3{font-family:var(--brush); font-weight:400; line-height:1.05; letter-spacing:0.01em;}
 .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
-:focus-visible{outline:2px solid var(--blood); outline-offset:3px; border-radius:2px;}
-.skip{position:absolute; left:16px; top:-60px; background:var(--blood); color:#fff; padding:10px 16px; z-index:50;}
+:focus-visible{outline:3px solid var(--red); outline-offset:3px;}
+.skip{position:absolute; left:16px; top:-60px; background:var(--red); color:#fff; padding:10px 16px; z-index:50;}
 .skip:focus{top:16px;}
 .nowrap{white-space:nowrap;}
 
-/* Cruz vermelha fina, usada como marca */
-.cross{position:relative; display:inline-block; width:11px; height:15px; flex:none;}
-.cross::before, .cross::after{content:''; position:absolute; background:var(--blood); box-shadow:0 0 8px rgba(227,38,47,0.8);}
-.cross::before{left:5px; top:0; width:1px; height:15px;}
-.cross::after{left:0; top:4px; width:11px; height:1px;}
-
-/* ---------- Topo em forma de cartaz ---------- */
-.hero{position:relative; padding:56px 0 110px; overflow:hidden; isolation:isolate;}
-.storm{position:absolute; inset:0; z-index:-2; pointer-events:none;
+/* Quadro de mangá: borda clara grossa, contorno preto e sombra dura */
+.panel{
+  position:relative; background:var(--ink); overflow:hidden;
+  border:3px solid var(--bone);
+  box-shadow:0 0 0 3px var(--ink), 8px 8px 0 3px var(--ink);
+}
+.tilt-l{transform:rotate(-1deg);}
+.tilt-r{transform:rotate(0.8deg);}
+.speed{
   background:
-    radial-gradient(ellipse 40% 30% at 20% 10%, rgba(190,200,212,0.20), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 80% 18%, rgba(170,182,196,0.16), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(6,8,11,0.9), transparent 70%);
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(242,240,234,0.09) 0deg 1.2deg, transparent 1.2deg 6deg),
+    var(--paper-2);
 }
-.flash{position:absolute; inset:0; z-index:-2; pointer-events:none; background:radial-gradient(ellipse 50% 45% at var(--fx, 70%) 15%, rgba(214,226,255,0.35), transparent 70%); opacity:0;}
-#embers{position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none;}
-.poster{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:24px;}
-.side{font-family:var(--serif); font-size:13px; letter-spacing:0.18em; line-height:1.9; color:var(--mist); text-transform:uppercase;}
-.side p{max-width:13em;}
-.side .rule{display:flex; align-items:center; gap:12px; margin-top:16px;}
-.side .rule::before{content:''; width:1px; height:44px; background:var(--line-strong);}
-.side-r{text-align:right; justify-self:end;}
-.side-r .rule{justify-content:flex-end;}
-.side-r .rule::before{order:2;}
-.star{color:var(--bone); font-size:15px;}
 
-.seal-wrap{display:flex; flex-direction:column; align-items:center;}
-.map{--k:1; position:relative; width:calc(500px * var(--k)); height:calc(500px * var(--k));}
-.ink-glow{position:absolute; inset:18%; border-radius:50%; background:radial-gradient(circle, rgba(227,38,47,0.30), transparent 65%); filter:blur(18px);}
-.inscription{position:absolute; inset:0; width:100%; height:100%; animation:spin 140s linear infinite; pointer-events:none;}
-.inscription text{font-family:var(--serif); font-size:12.5px; letter-spacing:4px; fill:var(--mist);}
-.inscription .c1{fill:none; stroke:var(--line-strong);}
-.inscription .c2{fill:none; stroke:var(--blood); stroke-opacity:0.75; stroke-dasharray:2 7;}
-.ring{
-  position:absolute; left:50%; top:50%;
-  width:calc(var(--r) * 2); height:calc(var(--r) * 2);
-  margin:calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
-  border-radius:50%;
-  animation:spin var(--d) linear infinite, appear 1.2s ease-out var(--delay) both;
-  pointer-events:none; z-index:2;
+/* ---------- Topo em quadros ---------- */
+.hero{position:relative; padding:48px 0 96px; isolation:isolate;}
+#embers{position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;}
+.page{position:relative; z-index:1; display:grid; grid-template-columns:1.05fr 1fr; grid-template-rows:auto auto; gap:22px;}
+.p-photo{grid-row:1 / span 2; min-height:520px;}
+.p-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:30% 20%;}
+.p-photo::after{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(circle, rgba(0,0,0,0.35) 1.2px, transparent 1.6px) 0 0 / 5px 5px;
+  -webkit-mask:linear-gradient(180deg, transparent 40%, #000); mask:linear-gradient(180deg, transparent 40%, #000);
 }
-.ring-1{--r:calc(118px * var(--k)); --d:80s; --delay:0.3s; border:1px solid var(--line-strong);}
-.ring-2{--r:calc(176px * var(--k)); --d:120s; --delay:0.5s;}
-.ring-3{--r:calc(236px * var(--k)); --d:170s; --delay:0.7s; border:1px solid var(--line);}
-.planet{
-  position:absolute; left:50%; top:50%;
-  width:var(--s); height:var(--s);
-  margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
-  transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a) * -1));
-  text-decoration:none; pointer-events:auto;
+.cracks{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;}
+.cracks path{fill:none; stroke:var(--red); stroke-width:1.6; stroke-linejoin:miter; filter:drop-shadow(0 0 4px rgba(224,36,44,0.9));}
+.cracks .ink-blot{fill:var(--ink); stroke:none; filter:none;}
+.bubble{
+  position:absolute; left:22px; top:22px; z-index:2;
+  max-width:230px; padding:12px 16px;
+  background:var(--bone); color:var(--ink);
+  font-family:var(--brush); font-size:20px; line-height:1.15;
+  border:3px solid var(--ink); border-radius:50% / 42%;
 }
-.planet-in{display:block; width:100%; height:100%; animation:spin var(--d) linear infinite reverse;}
-.ball{
-  display:block; width:100%; height:100%;
-  transform:rotate(45deg) scale(0.78);
-  background:var(--ink); border:1px solid var(--blood);
-  box-shadow:0 0 10px rgba(227,38,47,0.55), inset 0 0 6px rgba(227,38,47,0.6);
-  transition:transform 0.2s, background 0.2s;
-}
-.name{
-  position:absolute; left:calc(100% + 10px); top:50%; transform:translateY(-50%);
-  white-space:nowrap; pointer-events:none;
-  font-family:var(--serif); font-size:13px; letter-spacing:0.04em;
-  padding:4px 10px; background:var(--ink); border:1px solid var(--blood);
-  opacity:0; transition:opacity 0.2s;
-}
-.planet:hover .ball, .planet:focus-visible .ball{transform:rotate(45deg) scale(1.1); background:var(--blood);}
-.planet:hover .name, .planet:focus-visible .name{opacity:1;}
-.planet:hover, .planet:focus-visible{z-index:3;}
-.map:hover .ring, .map:hover .planet-in, .map:hover .inscription,
-.map:focus-within .ring, .map:focus-within .planet-in, .map:focus-within .inscription{animation-play-state:paused;}
-.core{
-  position:absolute; left:50%; top:50%; z-index:1;
-  width:calc(164px * var(--k)); height:calc(164px * var(--k));
-  transform:translate(-50%, -50%);
-  border-radius:50%; padding:5px;
-  border:1px solid var(--blood);
-  box-shadow:0 0 34px rgba(227,38,47,0.45);
-  background:var(--ink);
-}
-.core img{width:100%; height:100%; border-radius:50%; object-fit:cover; filter:grayscale(1) contrast(1.15) brightness(0.95);}
-
-.title{text-align:center; margin-top:4px;}
-.hero h1{font-size:clamp(46px, 8vw, 104px); font-weight:500; letter-spacing:0.32em; margin-right:-0.32em; text-shadow:0 0 40px rgba(6,8,11,0.8);}
-.role{font-family:var(--serif); font-size:clamp(14px, 1.6vw, 18px); letter-spacing:0.36em; margin-right:-0.36em; color:var(--mist); margin-top:10px;}
-.mark{display:flex; justify-content:center; margin:22px 0;}
-.lead{max-width:34em; margin:0 auto; text-align:center; font-size:20px;}
-.sub{max-width:36em; margin:12px auto 0; text-align:center; color:var(--mist);}
-.actions{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:32px;}
+.bubble::after{content:''; position:absolute; left:62%; bottom:-20px; border:12px solid transparent; border-top:16px solid var(--bone); transform:skewX(-20deg);}
+.p-name{padding:34px 32px 30px; display:flex; flex-direction:column; justify-content:center;}
+.hero h1{font-size:clamp(64px, 9vw, 128px); line-height:0.92; color:var(--bone); text-shadow:5px 5px 0 var(--red);}
+.role{margin-top:14px; font-family:var(--brush); font-size:clamp(20px, 2.2vw, 28px); color:var(--bone);}
+.p-intro{padding:28px 30px 30px;}
+.lead{font-size:20px; line-height:1.5;}
+.sub{margin-top:12px; color:var(--gray);}
+.actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:26px;}
 .btn{
   display:inline-block; text-decoration:none;
-  font-family:var(--serif); font-weight:600; font-size:15px; letter-spacing:0.08em;
-  padding:14px 26px; border:1px solid var(--line-strong); color:var(--bone);
-  transition:border-color 0.2s, box-shadow 0.2s;
+  font-family:var(--brush); font-size:19px; letter-spacing:0.02em;
+  padding:11px 22px; color:var(--bone);
+  border:3px solid var(--bone); box-shadow:4px 4px 0 var(--ink);
+  transition:transform 0.15s, box-shadow 0.15s;
 }
-.btn:hover{border-color:var(--bone);}
-.btn-main{background:var(--blood); border-color:var(--blood); color:#fff; box-shadow:0 0 24px rgba(227,38,47,0.4);}
-.btn-main:hover{box-shadow:0 0 34px rgba(227,38,47,0.7); border-color:#FF4A52;}
-.map-hint{margin-top:6px; color:var(--mist); font-size:15px; text-align:center;}
-@keyframes spin{to{transform:rotate(360deg);}}
-@keyframes appear{from{opacity:0;} to{opacity:1;}}
+.btn:hover{transform:translate(-2px, -2px); box-shadow:6px 6px 0 var(--ink);}
+.btn:active{transform:translate(2px, 2px); box-shadow:1px 1px 0 var(--ink);}
+.btn-main{background:var(--red); color:#fff;}
 
 /* ---------- Faixas de tinta com borda rasgada ---------- */
-.ink{position:relative; background:var(--ink); margin:60px 0;}
+.ink{position:relative; background:var(--ink); margin:70px 0;}
 .ink::before, .ink::after{
-  content:''; position:absolute; left:0; right:0; height:60px;
-  background:var(--ink);
+  content:''; position:absolute; left:0; right:0; height:60px; background:var(--ink);
   -webkit-mask:var(--torn) 0 0 / 100% 100% no-repeat; mask:var(--torn) 0 0 / 100% 100% no-repeat;
 }
 .ink::before{top:-59px;}
 .ink::after{bottom:-59px; transform:scale(-1, -1);}
 
+/* ---------- Títulos de seção com pincelada vermelha ---------- */
+h2{font-size:clamp(38px, 5vw, 64px); position:relative; display:inline-block; z-index:0;}
+h2::after{
+  content:''; position:absolute; left:-10px; right:-14px; bottom:4px; height:0.34em; z-index:-1;
+  background:var(--red); transform:skewX(-14deg) rotate(-1.2deg);
+  clip-path:polygon(0 30%, 4% 0, 100% 18%, 97% 100%, 2% 86%);
+}
+
 /* ---------- Sobre ---------- */
-.about{padding:40px 0 64px;}
-.about-grid{display:grid; grid-template-columns:1fr 2fr; gap:48px;}
-h2{font-size:clamp(28px, 3.2vw, 40px); letter-spacing:0.08em;}
+.about{padding:40px 0 60px;}
+.about-grid{display:grid; grid-template-columns:1fr 2fr; gap:48px; align-items:start;}
 .about-text{font-size:21px; line-height:1.55; max-width:34em;}
-.facts{margin-top:36px; border-top:1px solid var(--line);}
-.facts div{display:grid; grid-template-columns:150px 1fr; gap:16px; padding:13px 0; border-bottom:1px solid var(--line);}
-.facts dt{font-family:var(--serif); color:var(--mist); font-size:15px;}
+.facts{margin-top:32px; border-top:2px solid var(--line);}
+.facts div{display:grid; grid-template-columns:150px 1fr; gap:16px; padding:12px 0; border-bottom:2px solid var(--line);}
+.facts dt{font-family:var(--brush); color:var(--gray); font-size:17px;}
 
 /* ---------- Projetos ---------- */
 .featured{padding:40px 0 30px;}
-.section-head{padding-top:30px;}
-.section-head p{margin-top:10px; color:var(--mist); max-width:36em;}
-.project{padding:76px 0; border-bottom:1px solid var(--line);}
-.project:last-child{border-bottom:0;}
-.project-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:72px; align-items:center;}
+.section-head{padding-top:24px;}
+.section-head p{margin-top:12px; color:var(--gray); max-width:36em;}
+.project{padding:70px 0;}
+.project-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:64px; align-items:center;}
 .project.flip .project-text{order:2;}
 .project.flip .project-media{order:1;}
-.kind{display:flex; align-items:center; gap:12px; color:var(--mist); font-size:16px; margin-bottom:10px;}
-.project h3{font-size:clamp(26px, 2.8vw, 36px); letter-spacing:0.03em; margin-bottom:16px;}
-.desc{color:#C5CDD6; max-width:34em;}
-.stack{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px;}
-.stack li{font-size:15px; padding:3px 10px; border:1px solid var(--line); color:var(--bone);}
+.kind{display:inline-block; font-family:var(--brush); font-size:16px; color:var(--ink); background:var(--bone); padding:3px 12px; margin-bottom:14px; transform:rotate(-1.5deg);}
+.project h3{font-size:clamp(32px, 3.6vw, 48px); margin-bottom:16px;}
+.desc{color:#CFCFD6; max-width:34em;}
+.stack{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;}
+.stack li{font-size:15px; padding:2px 10px; border:2px solid var(--line); color:var(--bone);}
 .links{display:flex; flex-wrap:wrap; gap:22px; margin-top:24px;}
-.link{font-family:var(--serif); font-weight:600; font-size:16px; letter-spacing:0.04em; color:#FF5A61; text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px;}
-.link:hover{color:#fff; text-decoration-color:var(--blood);}
-.hud{
-  --t:var(--blood);
-  position:relative; padding:9px;
-  background:
-    linear-gradient(var(--t), var(--t)) 0 0 / 20px 1px,
-    linear-gradient(var(--t), var(--t)) 0 0 / 1px 20px,
-    linear-gradient(var(--t), var(--t)) 100% 0 / 20px 1px,
-    linear-gradient(var(--t), var(--t)) 100% 0 / 1px 20px,
-    linear-gradient(var(--t), var(--t)) 0 100% / 20px 1px,
-    linear-gradient(var(--t), var(--t)) 0 100% / 1px 20px,
-    linear-gradient(var(--t), var(--t)) 100% 100% / 20px 1px,
-    linear-gradient(var(--t), var(--t)) 100% 100% / 1px 20px;
-  background-repeat:no-repeat;
-}
-.browser{border:1px solid var(--line); overflow:hidden; background:var(--slate);}
-.browser-bar{display:flex; align-items:center; gap:9px; padding:8px 12px; border-bottom:1px solid var(--line); font-size:13px; color:var(--mist); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.live{width:6px; height:6px; background:var(--blood); transform:rotate(45deg); flex:none; box-shadow:0 0 6px var(--blood);}
-.browser img{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top;}
-.project-media{position:relative; padding-bottom:48px;}
-.phone{
-  position:absolute; bottom:0; right:-16px; width:29%; max-width:170px;
-  padding:5px; border-radius:20px;
-  border:1px solid var(--line-strong); background:var(--ink);
-  box-shadow:0 24px 50px -18px rgba(0,0,0,0.8), 0 0 22px -6px rgba(227,38,47,0.35);
-}
-.phone img{border-radius:15px; width:100%;}
-.project.flip .phone{right:auto; left:-16px;}
-.thumbs{display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:22px; max-width:440px;}
-.thumbs a{display:block; border:1px solid var(--line); overflow:hidden;}
-.thumbs a:hover{border-color:var(--blood);}
+.link{font-family:var(--brush); font-size:19px; color:#FF4A51; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px;}
+.link:hover{color:#fff; text-decoration-color:var(--red);}
+.project-media{position:relative; padding:0 0 56px;}
+.shot-main img{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top;}
+.shot-phone{position:absolute; bottom:0; right:-12px; width:30%; max-width:175px; transform:rotate(3deg);}
+.project.flip .shot-phone{right:auto; left:-12px; transform:rotate(-3deg);}
+.shot-phone img{width:100%;}
+.thumbs{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-top:22px; max-width:450px;}
+.thumbs a{display:block; border:2px solid var(--bone); box-shadow:3px 3px 0 var(--ink); overflow:hidden;}
+.thumbs a:hover{border-color:var(--red);}
 .thumbs img{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top left;}
-.note{margin-top:8px; font-size:15px; color:var(--mist);}
+.note{margin-top:8px; font-size:15px; color:var(--gray);}
 
 .more{padding:70px 0 60px;}
-.cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:52px 32px; margin-top:48px;}
-.card-body{padding:16px 9px 0;}
-.card h3{font-size:22px; letter-spacing:0.03em; margin-bottom:10px;}
+.cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:56px 34px; margin-top:44px;}
+.card:nth-child(odd) .panel{transform:rotate(-0.8deg);}
+.card:nth-child(even) .panel{transform:rotate(0.8deg);}
+.card .panel img{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top;}
+.card-body{padding:20px 4px 0;}
+.card h3{font-size:27px; margin-bottom:10px;}
+.card .kind{font-size:14px;}
 .card .desc{font-size:17px;}
 .card .stack{margin-top:14px;}
 .card .link{display:inline-block; margin-top:18px;}
@@ -235,61 +167,56 @@ h2{font-size:clamp(28px, 3.2vw, 40px); letter-spacing:0.08em;}
 /* ---------- Contato ---------- */
 .contact{padding:50px 0 60px; margin-bottom:0;}
 .contact::after{display:none;}
-.contact-sub{margin-top:14px; color:var(--mist); max-width:34em;}
-.contact-list{margin-top:36px; border-top:1px solid var(--line); max-width:720px;}
-.contact-list li{display:grid; grid-template-columns:150px 1fr; gap:16px; align-items:baseline; padding:15px 0; border-bottom:1px solid var(--line);}
-.contact-list span{font-family:var(--serif); color:var(--mist); font-size:15px;}
-.contact-list a{font-family:var(--text); font-weight:500; font-size:clamp(19px, 2.4vw, 24px); text-decoration:none; word-break:break-word;}
-.contact-list a:hover{color:#FF5A61;}
+.contact-sub{margin-top:16px; color:var(--gray); max-width:34em;}
+.contact-list{margin-top:34px; border-top:2px solid var(--line); max-width:720px;}
+.contact-list li{display:grid; grid-template-columns:150px 1fr; gap:16px; align-items:baseline; padding:14px 0; border-bottom:2px solid var(--line);}
+.contact-list span{font-family:var(--brush); color:var(--gray); font-size:17px;}
+.contact-list a{font-weight:500; font-size:clamp(19px, 2.4vw, 24px); text-decoration:none; word-break:break-word;}
+.contact-list a:hover{color:#FF4A51;}
 
 /* ---------- Galeria ---------- */
-.lb{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; background:rgba(6,8,11,0.95); opacity:0; visibility:hidden; transition:opacity 0.25s, visibility 0.25s;}
+.lb{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; background:rgba(5,5,6,0.95); opacity:0; visibility:hidden; transition:opacity 0.25s, visibility 0.25s;}
 .lb.open{opacity:1; visibility:visible;}
 .lb-figure{display:flex; flex-direction:column; align-items:center; gap:14px; max-width:92vw;}
-.lb-img{max-width:min(92vw, 1400px); max-height:80vh; width:auto; border:1px solid var(--line-strong); transition:opacity 0.2s;}
-.lb-cap{font-size:16px; color:var(--mist); text-align:center; max-width:640px; padding:0 16px;}
-.lb-cap b{font-family:var(--serif); color:#FF5A61; margin-right:10px;}
-.lb-btn{position:absolute; display:flex; align-items:center; justify-content:center; width:48px; height:48px; border:1px solid var(--line-strong); background:var(--ink); color:var(--bone); font-size:22px; line-height:1; cursor:pointer;}
-.lb-btn:hover{border-color:var(--blood);}
+.lb-img{max-width:min(92vw, 1400px); max-height:80vh; width:auto; border:3px solid var(--bone); transition:opacity 0.2s;}
+.lb-cap{font-size:16px; color:var(--gray); text-align:center; max-width:640px; padding:0 16px;}
+.lb-cap b{font-family:var(--brush); font-weight:400; color:#FF4A51; margin-right:10px;}
+.lb-btn{position:absolute; display:flex; align-items:center; justify-content:center; width:50px; height:50px; border:3px solid var(--bone); background:var(--ink); color:var(--bone); font-size:24px; line-height:1; cursor:pointer;}
+.lb-btn:hover{border-color:var(--red);}
 .lb-prev{left:24px; top:50%; transform:translateY(-50%);}
 .lb-next{right:24px; top:50%; transform:translateY(-50%);}
 .lb-close{right:24px; top:24px;}
 .lb.single .lb-prev, .lb.single .lb-next{display:none;}
 
 /* ---------- Telas menores ---------- */
-@media (max-width:1060px){
-  .poster{grid-template-columns:1fr;}
-  .side{display:none;}
-}
 @media (max-width:980px){
-  .project-grid{grid-template-columns:1fr; gap:44px;}
+  .page{grid-template-columns:1fr;}
+  .p-photo{grid-row:auto; min-height:0; aspect-ratio:6/5;}
+  .project-grid{grid-template-columns:1fr; gap:40px;}
   .project.flip .project-text{order:1;}
   .project.flip .project-media{order:2;}
   .cards{grid-template-columns:repeat(2, 1fr);}
-  .about-grid{grid-template-columns:1fr; gap:24px;}
+  .about-grid{grid-template-columns:1fr; gap:20px;}
 }
 @media (max-width:640px){
   .wrap{padding:0 20px;}
-  .hero{padding:28px 0 72px;}
-  .map{--k:0.66;}
-  .hero h1{letter-spacing:0.2em; margin-right:-0.2em;}
-  .role{letter-spacing:0.22em; margin-right:-0.22em;}
+  .hero{padding:24px 0 72px;}
+  .p-name, .p-intro{padding:24px 20px;}
+  .bubble{font-size:17px; max-width:190px; left:14px; top:14px;}
   .lead{font-size:19px;}
-  .name{font-size:12px;}
   .cards{grid-template-columns:1fr;}
   .facts div, .contact-list li{grid-template-columns:1fr; gap:2px;}
-  .phone, .project.flip .phone{right:-6px; left:auto; width:34%;}
-  .project{padding:56px 0;}
+  .shot-phone, .project.flip .shot-phone{right:-6px; left:auto; width:34%;}
+  .project{padding:52px 0;}
   .ink::before, .ink::after{height:30px;}
   .ink::before{top:-29px;}
   .ink::after{bottom:-29px;}
   .lb-prev, .lb-next{top:auto; bottom:22px; transform:none;}
-  .lb-prev{left:calc(50% - 60px);}
-  .lb-next{right:calc(50% - 60px);}
+  .lb-prev{left:calc(50% - 62px);}
+  .lb-next{right:calc(50% - 62px);}
   .lb-close{right:14px; top:14px;}
   .lb-img{max-height:70vh;}
 }
-@media (max-width:400px){ .map{--k:0.6;} }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   *{animation:none !important; transition:none !important;}
@@ -301,35 +228,24 @@ h2{font-size:clamp(28px, 3.2vw, 40px); letter-spacing:0.08em;}
 <a class="skip" href="#projetos">Pular para os projetos</a>
 
 <header class="hero">
-  <div class="storm"></div>
-  <div class="flash"></div>
   <canvas id="embers" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="poster">
-      <div class="side side-l">
-        <p>Front-end júnior</p>
-        <p>React, TypeScript e React Native</p>
-        <div class="rule"><span class="star" aria-hidden="true">✦</span></div>
-      </div>
-      <div class="seal-wrap">
-        <nav class="map" aria-label="Mapa dos projetos">
-          <div class="ink-glow"></div><svg class="inscription" viewBox="0 0 500 500" aria-hidden="true"><defs><path id="ins" d="M250,250 m-206,0 a206,206 0 1,1 412,0 a206,206 0 1,1 -412,0"/></defs><circle class="c1" cx="250" cy="250" r="220"/><circle class="c1" cx="250" cy="250" r="193"/><circle class="c2" cx="250" cy="250" r="176"/><text><textPath href="#ins">HTML ✦ CSS ✦ JAVASCRIPT ✦ REACT ✦ TYPESCRIPT ✦ REACT NATIVE ✦ NODE ✦ SUPABASE ✦ GIT ✦ SCRUM ✦ BRASÍLIA ✦ DF ✦</textPath></text></svg><div class="ring ring-1"><a class="planet" href="#aba" style="--a:0deg; --s:22px"><span class="planet-in"><span class="ball"></span><span class="name">ABA Alimentos e Distribuição</span></span></a><a class="planet" href="#aba-gestao" style="--a:150deg; --s:20px"><span class="planet-in"><span class="ball"></span><span class="name">ABA Gestão</span></span></a><a class="planet" href="#acolhe" style="--a:265deg; --s:18px"><span class="planet-in"><span class="ball"></span><span class="name">Acolhe+</span></span></a></div><div class="ring ring-2"><a class="planet" href="#prevenire" style="--a:40deg; --s:17px"><span class="planet-in"><span class="ball"></span><span class="name">Clínica Prevenire</span></span></a><a class="planet" href="#evolutivo" style="--a:130deg; --s:18px"><span class="planet-in"><span class="ball"></span><span class="name">Instituto Evolutivo de Educação</span></span></a><a class="planet" href="#igreja" style="--a:215deg; --s:19px"><span class="planet-in"><span class="ball"></span><span class="name">Igreja Cristã Esperança</span></span></a><a class="planet" href="#pulpito" style="--a:310deg; --s:16px"><span class="planet-in"><span class="ball"></span><span class="name">O Púlpito em Ruínas</span></span></a></div><div class="ring ring-3"><a class="planet" href="#forninho" style="--a:5deg; --s:15px"><span class="planet-in"><span class="ball"></span><span class="name">Quem tá no forninho?</span></span></a><a class="planet" href="#caderno" style="--a:95deg; --s:16px"><span class="planet-in"><span class="ball"></span><span class="name">Caderno de Preços</span></span></a><a class="planet" href="#explicai" style="--a:185deg; --s:17px"><span class="planet-in"><span class="ball"></span><span class="name">Explicaí</span></span></a><a class="planet" href="#primeiro-deploy" style="--a:275deg; --s:16px"><span class="planet-in"><span class="ball"></span><span class="name">Primeiro Deploy</span></span></a></div>
-          <div class="core"><img src="img/israel.jpg" alt="Foto do Israel trabalhando no computador" width="420" height="420"></div>
-        </nav>
-        <p class="map-hint">Cada selo é um projeto. Toque num deles pra ir direto até ele.</p>
-      </div>
-      <div class="side side-r">
-        <p>Sistemas em uso de verdade</p>
-        <p>Brasília, DF</p>
-        <div class="rule"><span class="cross" aria-hidden="true"></span></div>
-      </div>
+  <div class="wrap page">
+    <div class="panel p-photo tilt-l">
+      <img src="img/israel-manga.jpg" alt="Israel trabalhando no computador, em preto e branco" width="600" height="515">
+      <svg class="cracks" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ink-blot" d="M0,520 L0,430 L22,446 L30,410 L58,452 L80,418 L96,470 L130,440 L150,488 L190,470 L214,520 Z"/>
+        <path class="ink-blot" d="M600,0 L600,120 L578,96 L566,140 L540,92 L520,118 L506,60 L470,74 L462,24 L420,30 L410,0 Z"/>
+        <path d="M82,509 L88,510 L93,510 L97,505 L100,501 L103,499 L108,497 L114,497"/><path d="M136,548 L147,543 L159,538 L166,538 L176,531"/><path d="M66,509 L82,509 L97,520 L111,526 L122,545 L136,548"/><path d="M111,484 L116,483 L118,479 L121,473 L124,468 L128,465 L132,464 L136,462"/><path d="M116,470 L125,466 L135,469 L146,462 L154,458"/><path d="M127,459 L127,452 L128,444 L126,434 L125,426 L127,420"/><path d="M100,495 L111,484 L116,470 L127,459 L128,436 L130,422"/><path d="M159,487 L170,490 L176,485 L184,484 L189,479 L198,481"/><path d="M162,473 L163,464 L160,460 L161,454 L163,447 L167,441 L171,436"/><path d="M168,461 L165,453 L162,447 L163,439 L165,432 L167,423 L165,416"/><path d="M185,454 L184,444 L182,434 L174,426 L178,414"/><path d="M154,503 L159,487 L162,473 L168,461 L185,454 L196,446 L206,435"/><path d="M213,426 L220,421 L226,416 L236,416 L244,417 L251,415"/><path d="M175,478 L187,471 L198,457 L203,444 L213,426 L214,408"/><path d="M0,520 L35,523 L66,509 L100,495 L123,500 L154,503 L175,478 L207,480"/><path d="M78,499 L83,496 L87,494 L90,488 L92,480 L94,475 L96,468"/><path d="M119,504 L122,495 L128,486 L136,479 L145,474"/><path d="M133,510 L140,512 L146,513 L150,517 L153,521 L159,525 L166,526 L170,532"/><path d="M143,506 L146,499 L147,493 L148,486 L151,482 L156,479 L162,477"/><path d="M63,501 L78,499 L92,500 L107,507 L119,504 L133,510 L143,506 L155,500"/><path d="M188,435 L209,439 L226,438 L238,447 L252,459 L270,456"/><path d="M0,520 L24,511 L63,501 L94,493 L127,484 L155,454 L188,435"/><path d="M27,414 L31,416 L35,418 L41,419 L43,423 L47,423 L53,425 L59,426"/><path d="M89,403 L88,394 L93,386 L93,378 L98,373 L105,366"/><path d="M17,422 L27,414 L39,408 L53,404 L62,404 L76,403 L89,403 L96,395"/><path d="M47,352 L54,354 L59,353 L64,352 L71,354 L76,355 L81,354"/><path d="M112,332 L118,334 L126,333 L130,337 L137,339 L142,340 L149,340"/><path d="M31,369 L47,352 L76,354 L87,342 L112,332"/><path d="M0,520 L-5,484 L5,452 L17,422 L20,401 L31,369 L25,334 L47,307"/><path d="M564,31 L558,44 L550,59 L545,73 L551,85 L558,97"/><path d="M484,52 L480,56 L474,58 L472,63 L469,67 L465,70 L460,74"/><path d="M422,51 L416,58 L411,64 L407,72 L401,77"/><path d="M506,63 L484,52 L466,57 L446,52 L422,51"/><path d="M600,0 L583,10 L564,31 L546,41 L527,50 L506,63 L479,67 L469,93"/><path d="M567,40 L565,45 L565,49 L560,52 L559,58 L557,64 L557,68 L556,74"/><path d="M553,46 L550,50 L547,54 L543,58 L543,62 L543,67 L541,71 L538,76"/><path d="M520,57 L515,63 L512,70 L509,73 L507,77 L506,83"/><path d="M588,36 L567,40 L553,46 L536,56 L520,57"/><path d="M528,127 L521,125 L518,120 L511,116 L507,111 L502,109"/><path d="M514,124 L509,122 L505,122 L502,119 L497,117 L495,113 L490,112 L487,109"/><path d="M569,132 L550,130 L528,127 L514,124 L498,139"/><path d="M600,0 L588,36 L582,75 L581,103 L569,132 L534,157"/><path d="M425,27 L422,20 L418,14 L411,7 L405,-1"/><path d="M482,50 L464,48 L453,46 L440,38 L425,27 L409,20"/><path d="M418,75 L412,74 L407,71 L401,72 L397,71 L393,72 L387,70 L383,71"/><path d="M414,93 L417,100 L414,110 L414,116 L416,126"/><path d="M410,108 L410,112 L413,116 L416,120 L419,125 L418,130 L421,135 L420,139"/><path d="M434,58 L418,75 L414,93 L410,108 L396,129"/><path d="M600,0 L570,8 L544,26 L527,31 L509,51 L482,50 L460,45 L434,58"/>
+      </svg>
+      <p class="bubble">Sistemas em uso de verdade!</p>
     </div>
-    <div class="title">
+    <div class="panel p-name speed tilt-r">
       <h1>Israel</h1>
-      <p class="role">Dev front-end em Brasília</p>
-      <div class="mark" aria-hidden="true"><span class="cross"></span></div>
+      <p class="role">Dev <span class="nowrap">front-end</span> em Brasília</p>
+    </div>
+    <div class="panel p-intro">
       <p class="lead">Faço sites, sistemas e apps que estão em uso de verdade, de uma distribuidora de alimentos a uma clínica de psicologia.</p>
-      <p class="sub">Sou formado em Análise e Desenvolvimento de Sistemas e busco uma vaga de dev <span class="nowrap">front-end</span> júnior, remota ou híbrida no DF.</p>
+      <p class="sub">Sou formado em Análise e Desenvolvimento de Sistemas e trabalho com React, TypeScript e React Native. Busco uma vaga de dev <span class="nowrap">front-end</span> júnior, remota ou híbrida no DF.</p>
       <div class="actions">
         <a class="btn btn-main" href="#projetos">Ver os projetos</a>
         <a class="btn" href="https://www.linkedin.com/in/israelazafe/" target="_blank" rel="noopener">Falar comigo no LinkedIn</a>
@@ -361,86 +277,86 @@ h2{font-size:clamp(28px, 3.2vw, 40px); letter-spacing:0.08em;}
       <p>Sistemas e sites que clientes e a minha empresa usam no dia a dia.</p>
     </div>
     
-  <article class="project" id="aba" style="--planet:#FF9F43">
-    <div class="wrap project-grid">
-      <div class="project-text">
-        <p class="kind"><span class="cross" aria-hidden="true"></span>Sistema de pedidos</p>
-        <h3>ABA Alimentos e Distribuição</h3>
-        <p class="desc">Sistema de pedidos com dois fluxos: cestas básicas com tamanho e preço fechado, ou compra sob demanda. Calcula o frete pelo CEP, gera orçamento em PDF e deixa o pedido pronto pra confirmar.</p>
-        
-        <ul class="stack"><li>JavaScript</li><li>BrasilAPI e ViaCEP</li><li>jsPDF</li><li>Geocoding</li><li>localStorage</li></ul>
-        <div class="links"><a class="link" href="https://azaf3.github.io/aba/" target="_blank" rel="noopener">Abrir o site</a></div>
+    <article class="project" id="aba">
+      <div class="wrap project-grid">
+        <div class="project-text">
+          <p class="kind">Sistema de pedidos</p>
+          <h3>ABA Alimentos e Distribuição</h3>
+          <p class="desc">Sistema de pedidos com dois fluxos: cestas básicas com tamanho e preço fechado, ou compra sob demanda. Calcula o frete pelo CEP, gera orçamento em PDF e deixa o pedido pronto pra confirmar.</p>
+          
+          <ul class="stack"><li>JavaScript</li><li>BrasilAPI e ViaCEP</li><li>jsPDF</li><li>Geocoding</li><li>localStorage</li></ul>
+          <div class="links"><a class="link" href="https://azaf3.github.io/aba/" target="_blank" rel="noopener">Abrir o site</a></div>
+        </div>
+        <div class="project-media">
+          <div class="panel shot-main tilt-l"><img src="img/aba.jpg" alt="Tela inicial do site de pedidos da ABA no computador" loading="lazy" width="1120" height="700"></div>
+          <div class="panel shot-phone"><img src="img/phone-aba.jpg" alt="Escolha de cestas básicas com preço fechado no celular" loading="lazy"></div>
+        </div>
       </div>
-      <div class="project-media">
-        <div class="hud"><div class="browser"><div class="browser-bar"><span class="live" aria-hidden="true"></span>azaf3.github.io/aba</div><img src="img/aba.jpg" alt="Tela inicial do site de pedidos da ABA no computador" loading="lazy" width="1120" height="700"></div></div>
-        <div class="phone"><img src="img/phone-aba.jpg" alt="Escolha de cestas básicas com preço fechado no celular" loading="lazy"></div>
+    </article>
+    <article class="project flip" id="aba-gestao">
+      <div class="wrap project-grid">
+        <div class="project-text">
+          <p class="kind">Sistema interno de financeiro e operação</p>
+          <h3>ABA Gestão</h3>
+          <p class="desc">O sistema que cuida do financeiro e da operação da ABA: receita, custos, lucro e margem por período, pedidos com lucro calculado sozinho, quanto cada cliente deve, estoque com alerta de mínimo, custo das cestas e calculadora de lucro. Funciona no celular e no computador e continua funcionando sem internet, sincronizando quando a conexão volta.</p>
+          <div class="thumbs"><a href="img/gestao-pedidos.jpg" aria-label="Ampliar a tela de pedidos"><img src="img/gestao-pedidos.jpg" alt="Tela de pedidos do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-receber.jpg" aria-label="Ampliar a tela de contas a receber"><img src="img/gestao-receber.jpg" alt="Tela de contas a receber do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-estoque.jpg" aria-label="Ampliar a tela de estoque"><img src="img/gestao-estoque.jpg" alt="Tela de estoque do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-calculadora.jpg" aria-label="Ampliar a tela de calculadora de lucro"><img src="img/gestao-calculadora.jpg" alt="Tela de calculadora de lucro do ABA Gestão" loading="lazy" width="1120" height="700"></a></div><p class="note">Os prints usam dados fictícios.</p>
+          <ul class="stack"><li>JavaScript</li><li>Supabase</li><li>Auth e RLS</li><li>Modo offline</li><li>Gráficos</li></ul>
+          <div class="links"><a class="link" href="https://github.com/Azaf3/aba-gcf" target="_blank" rel="noopener">Ver o repositório</a></div>
+        </div>
+        <div class="project-media">
+          <div class="panel shot-main tilt-r"><img src="img/gestao-dashboard.jpg" alt="Dashboard do ABA Gestão com receita, custos, lucro e margem" loading="lazy" width="1120" height="700"></div>
+          <div class="panel shot-phone"><img src="img/gestao-celular.jpg" alt="Dashboard do ABA Gestão no celular" loading="lazy"></div>
+        </div>
       </div>
-    </div>
-  </article>
-  <article class="project flip" id="aba-gestao" style="--planet:#F5D76E">
-    <div class="wrap project-grid">
-      <div class="project-text">
-        <p class="kind"><span class="cross" aria-hidden="true"></span>Sistema interno de financeiro e operação</p>
-        <h3>ABA Gestão</h3>
-        <p class="desc">O sistema que cuida do financeiro e da operação da ABA: receita, custos, lucro e margem por período, pedidos com lucro calculado sozinho, quanto cada cliente deve, estoque com alerta de mínimo, custo das cestas e calculadora de lucro. Funciona no celular e no computador e continua funcionando sem internet, sincronizando quando a conexão volta.</p>
-        <div class="thumbs"><a href="img/gestao-pedidos.jpg" aria-label="Ampliar a tela de pedidos"><img src="img/gestao-pedidos.jpg" alt="Tela de pedidos do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-receber.jpg" aria-label="Ampliar a tela de contas a receber"><img src="img/gestao-receber.jpg" alt="Tela de contas a receber do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-estoque.jpg" aria-label="Ampliar a tela de estoque"><img src="img/gestao-estoque.jpg" alt="Tela de estoque do ABA Gestão" loading="lazy" width="1120" height="700"></a><a href="img/gestao-calculadora.jpg" aria-label="Ampliar a tela de calculadora de lucro"><img src="img/gestao-calculadora.jpg" alt="Tela de calculadora de lucro do ABA Gestão" loading="lazy" width="1120" height="700"></a></div><p class="note">Os prints usam dados fictícios.</p>
-        <ul class="stack"><li>JavaScript</li><li>Supabase</li><li>Auth e RLS</li><li>Modo offline</li><li>Gráficos</li></ul>
-        <div class="links"><a class="link" href="https://github.com/Azaf3/aba-gcf" target="_blank" rel="noopener">Ver o repositório</a></div>
+    </article>
+    <article class="project" id="prevenire">
+      <div class="wrap project-grid">
+        <div class="project-text">
+          <p class="kind">Site institucional de clínica de psicologia</p>
+          <h3>Clínica Prevenire</h3>
+          <p class="desc">Site de uma clínica de psicologia: apresenta a equipe, resultados em números, depoimentos de pacientes e um contato sempre à mão pra marcar consulta.</p>
+          
+          <ul class="stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Design responsivo</li></ul>
+          <div class="links"><a class="link" href="https://clinicaprevenire.com.br" target="_blank" rel="noopener">Abrir o site</a></div>
+        </div>
+        <div class="project-media">
+          <div class="panel shot-main tilt-l"><img src="img/prevenire.jpg" alt="Página inicial do site da Clínica Prevenire" loading="lazy" width="1120" height="700"></div>
+          <div class="panel shot-phone"><img src="img/phone-prevenire.jpg" alt="Depoimentos de pacientes no celular" loading="lazy"></div>
+        </div>
       </div>
-      <div class="project-media">
-        <div class="hud"><div class="browser"><div class="browser-bar"><span class="live" aria-hidden="true"></span>aba gestão, sistema interno</div><img src="img/gestao-dashboard.jpg" alt="Dashboard do ABA Gestão com receita, custos, lucro e margem" loading="lazy" width="1120" height="700"></div></div>
-        <div class="phone"><img src="img/gestao-celular.jpg" alt="Dashboard do ABA Gestão no celular" loading="lazy"></div>
+    </article>
+    <article class="project flip" id="evolutivo">
+      <div class="wrap project-grid">
+        <div class="project-text">
+          <p class="kind">Catálogo de cursos</p>
+          <h3>Instituto Evolutivo de Educação</h3>
+          <p class="desc">Catálogo de pós-graduação e cursos organizados por área (saúde, direito, tecnologia, gestão), com carga horária, duração e um botão de interesse em cada curso.</p>
+          
+          <ul class="stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Catálogo dinâmico</li></ul>
+          <div class="links"><a class="link" href="https://azaf3.github.io/instituto-evolutivo/" target="_blank" rel="noopener">Abrir o site</a></div>
+        </div>
+        <div class="project-media">
+          <div class="panel shot-main tilt-r"><img src="img/evolutivo.jpg" alt="Áreas de pós-graduação no site do Instituto Evolutivo" loading="lazy" width="1120" height="700"></div>
+          <div class="panel shot-phone"><img src="img/phone-evolutivo.jpg" alt="Cursos de saúde no celular" loading="lazy"></div>
+        </div>
       </div>
-    </div>
-  </article>
-  <article class="project" id="prevenire" style="--planet:#6FE3A1">
-    <div class="wrap project-grid">
-      <div class="project-text">
-        <p class="kind"><span class="cross" aria-hidden="true"></span>Site institucional de clínica de psicologia</p>
-        <h3>Clínica Prevenire</h3>
-        <p class="desc">Site de uma clínica de psicologia: apresenta a equipe, resultados em números, depoimentos de pacientes e um contato sempre à mão pra marcar consulta.</p>
-        
-        <ul class="stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Design responsivo</li></ul>
-        <div class="links"><a class="link" href="https://clinicaprevenire.com.br" target="_blank" rel="noopener">Abrir o site</a></div>
+    </article>
+    <article class="project" id="acolhe">
+      <div class="wrap project-grid">
+        <div class="project-text">
+          <p class="kind">App mobile e web de saúde mental</p>
+          <h3>Acolhe+</h3>
+          <p class="desc">Plataforma de apoio à saúde mental com app mobile e versão web usando a mesma API própria. Busca de profissionais por especialidade, filtros de preço e modalidade, agendamento de sessão e login com sessão persistente.</p>
+          
+          <ul class="stack"><li>React Native</li><li>Expo</li><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li></ul>
+          <div class="links"><a class="link" href="https://github.com/Azaf3/acolhe-mobile" target="_blank" rel="noopener">Ver o app mobile</a><a class="link" href="https://github.com/Azaf3/acolhe-web" target="_blank" rel="noopener">Ver a versão web</a><a class="link" href="https://github.com/Azaf3/acolhe-back" target="_blank" rel="noopener">Ver a API</a></div>
+        </div>
+        <div class="project-media">
+          <div class="panel shot-main tilt-l"><img src="img/acolhe-web.jpg" alt="Busca de profissionais na versão web do Acolhe+" loading="lazy" width="1120" height="700"></div>
+          <div class="panel shot-phone"><img src="img/phone-acolhe.jpg" alt="Busca de profissionais no app Acolhe+" loading="lazy"></div>
+        </div>
       </div>
-      <div class="project-media">
-        <div class="hud"><div class="browser"><div class="browser-bar"><span class="live" aria-hidden="true"></span>clinicaprevenire.com.br</div><img src="img/prevenire.jpg" alt="Página inicial do site da Clínica Prevenire" loading="lazy" width="1120" height="700"></div></div>
-        <div class="phone"><img src="img/phone-prevenire.jpg" alt="Depoimentos de pacientes no celular" loading="lazy"></div>
-      </div>
-    </div>
-  </article>
-  <article class="project flip" id="evolutivo" style="--planet:#7FB3FF">
-    <div class="wrap project-grid">
-      <div class="project-text">
-        <p class="kind"><span class="cross" aria-hidden="true"></span>Catálogo de cursos</p>
-        <h3>Instituto Evolutivo de Educação</h3>
-        <p class="desc">Catálogo de pós-graduação e cursos organizados por área (saúde, direito, tecnologia, gestão), com carga horária, duração e um botão de interesse em cada curso.</p>
-        
-        <ul class="stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Catálogo dinâmico</li></ul>
-        <div class="links"><a class="link" href="https://azaf3.github.io/instituto-evolutivo/" target="_blank" rel="noopener">Abrir o site</a></div>
-      </div>
-      <div class="project-media">
-        <div class="hud"><div class="browser"><div class="browser-bar"><span class="live" aria-hidden="true"></span>azaf3.github.io/instituto-evolutivo</div><img src="img/evolutivo.jpg" alt="Áreas de pós-graduação no site do Instituto Evolutivo" loading="lazy" width="1120" height="700"></div></div>
-        <div class="phone"><img src="img/phone-evolutivo.jpg" alt="Cursos de saúde no celular" loading="lazy"></div>
-      </div>
-    </div>
-  </article>
-  <article class="project" id="acolhe" style="--planet:#C9A7FF">
-    <div class="wrap project-grid">
-      <div class="project-text">
-        <p class="kind"><span class="cross" aria-hidden="true"></span>App mobile e web de saúde mental</p>
-        <h3>Acolhe+</h3>
-        <p class="desc">Plataforma de apoio à saúde mental com app mobile e versão web usando a mesma API própria. Busca de profissionais por especialidade, filtros de preço e modalidade, agendamento de sessão e login com sessão persistente.</p>
-        
-        <ul class="stack"><li>React Native</li><li>Expo</li><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li></ul>
-        <div class="links"><a class="link" href="https://github.com/Azaf3/acolhe-mobile" target="_blank" rel="noopener">Ver o app mobile</a><a class="link" href="https://github.com/Azaf3/acolhe-web" target="_blank" rel="noopener">Ver a versão web</a><a class="link" href="https://github.com/Azaf3/acolhe-back" target="_blank" rel="noopener">Ver a API</a></div>
-      </div>
-      <div class="project-media">
-        <div class="hud"><div class="browser"><div class="browser-bar"><span class="live" aria-hidden="true"></span>acolhe+, versão web</div><img src="img/acolhe-web.jpg" alt="Busca de profissionais na versão web do Acolhe+" loading="lazy" width="1120" height="700"></div></div>
-        <div class="phone"><img src="img/phone-acolhe.jpg" alt="Busca de profissionais no app Acolhe+" loading="lazy"></div>
-      </div>
-    </div>
-  </article>
+    </article>
   </section>
 
   <section class="more">
@@ -450,66 +366,66 @@ h2{font-size:clamp(28px, 3.2vw, 40px); letter-spacing:0.08em;}
         <p>Apps e sites feitos pra uso real, alguns pra clientes e outros pra resolver problemas do meu dia a dia.</p>
       </div>
       <div class="cards">
-      <article class="card" id="igreja" style="--planet:#E9E4D4">
-        <div class="hud"><div class="browser"><div class="browser-bar"><span class="live" aria-hidden="true"></span>igrejacristaesperanca.com.br</div><img src="img/igreja.jpg" alt="Tela inicial do app da Igreja Cristã Esperança" loading="lazy" width="1120" height="700"></div></div>
-        <div class="card-body">
-          <p class="kind"><span class="cross" aria-hidden="true"></span>App de cuidado pastoral</p>
-          <h3>Igreja Cristã Esperança</h3>
-          <p class="desc">Acompanhamento de membros e visitantes, agenda da equipe, presença nos cultos, dízimos e pedidos de oração. Instalável no celular e preparado pra várias igrejas, cada uma vendo só os próprios dados.</p>
-          <ul class="stack"><li>React</li><li>TypeScript</li><li>Supabase</li><li>RLS</li><li>PWA</li></ul>
-          <a class="link" href="https://igrejacristaesperanca.com.br" target="_blank" rel="noopener">Abrir o app</a>
-        </div>
-      </article>
-      <article class="card" id="forninho" style="--planet:#FFB8C6">
-        <div class="hud"><div class="browser"><div class="browser-bar"><span class="live" aria-hidden="true"></span>quemtanoforninho.com.br</div><img src="img/forninho.jpg" alt="Tela inicial do site do chá revelação Quem tá no forninho" loading="lazy" width="1120" height="700"></div></div>
-        <div class="card-body">
-          <p class="kind"><span class="cross" aria-hidden="true"></span>Site de chá revelação com painel</p>
-          <h3>Quem tá no forninho?</h3>
-          <p class="desc">Contagem regressiva, confirmação de presença, palpite menina ou menino, lista de presentes com Pix e um painel com login pros organizadores.</p>
-          <ul class="stack"><li>HTML, CSS e JS</li><li>Supabase</li><li>Auth</li><li>Domínio próprio</li></ul>
-          <a class="link" href="https://quemtanoforninho.com.br" target="_blank" rel="noopener">Abrir o site</a>
-        </div>
-      </article>
-      <article class="card" id="caderno" style="--planet:#6FE3A1">
-        <div class="hud"><div class="browser"><div class="browser-bar"><span class="live" aria-hidden="true"></span>caderno de preços</div><img src="img/caderno.jpg" alt="Tabela do Caderno de Preços comparando supermercados" loading="lazy" width="1120" height="700"></div></div>
-        <div class="card-body">
-          <p class="kind"><span class="cross" aria-hidden="true"></span>Comparador de preços</p>
-          <h3>Caderno de Preços</h3>
-          <p class="desc">Tabela pra comparar preços entre supermercados enquanto se lê os encartes. Mostra onde cada produto está mais barato, guarda o histórico de preços e exporta tudo em CSV.</p>
-          <ul class="stack"><li>JavaScript</li><li>localStorage</li><li>Exportação CSV</li></ul>
-          <a class="link" href="https://github.com/Azaf3/barataomarket" target="_blank" rel="noopener">Ver o repositório</a>
-        </div>
-      </article>
-      <article class="card" id="pulpito" style="--planet:#FF9F43">
-        <div class="hud"><div class="browser"><div class="browser-bar"><span class="live" aria-hidden="true"></span>andersonrodriguess.com.br</div><img src="img/pulpito.jpg" alt="Página inicial do site do livro O Púlpito em Ruínas" loading="lazy" width="1120" height="700"></div></div>
-        <div class="card-body">
-          <p class="kind"><span class="cross" aria-hidden="true"></span>Site de lançamento de livro</p>
-          <h3>O Púlpito em Ruínas</h3>
-          <p class="desc">Site de lançamento de livro pra um autor: apresentação da obra e do autor, formatos à venda, pedido com pagamento por Pix e painel com login pra acompanhar os pedidos e imprimir etiquetas de envio.</p>
-          <ul class="stack"><li>HTML, CSS e JS</li><li>Supabase</li><li>Pix</li><li>Domínio próprio</li></ul>
-          <a class="link" href="https://andersonrodriguess.com.br" target="_blank" rel="noopener">Abrir o site</a>
-        </div>
-      </article>
-      <article class="card" id="explicai" style="--planet:#7FB3FF">
-        <div class="hud"><div class="browser"><div class="browser-bar"><span class="live" aria-hidden="true"></span>azaf3.github.io/explicai</div><img src="img/explicai.jpg" alt="Tela inicial do Explicaí com a lista de conceitos" loading="lazy" width="1120" height="700"></div></div>
-        <div class="card-body">
-          <p class="kind"><span class="cross" aria-hidden="true"></span>Estudo de programação com IA</p>
-          <h3>Explicaí</h3>
-          <p class="desc">Você explica um conceito de programação com as suas palavras e a IA corrige em cima do seu texto: aponta o que ajustar, faz perguntas pra completar o raciocínio e monta um mapa do conceito.</p>
-          <ul class="stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>API do Gemini e do Claude</li><li>Vitest</li></ul>
-          <a class="link" href="https://azaf3.github.io/explicai/" target="_blank" rel="noopener">Abrir o Explicaí</a>
-        </div>
-      </article>
-      <article class="card" id="primeiro-deploy" style="--planet:#C9A7FF">
-        <div class="hud"><div class="browser"><div class="browser-bar"><span class="live" aria-hidden="true"></span>azaf3.github.io/primeiro-deploy</div><img src="img/primeiro-deploy.jpg" alt="Página inicial da plataforma Primeiro Deploy" loading="lazy" width="1120" height="700"></div></div>
-        <div class="card-body">
-          <p class="kind"><span class="cross" aria-hidden="true"></span>Plataforma de ensino</p>
-          <h3>Primeiro Deploy</h3>
-          <p class="desc">Ensino de programação pra iniciantes: 20 aulas, exercícios de JavaScript corrigidos automaticamente num Web Worker isolado, progresso por usuário e certificado no final da trilha.</p>
-          <ul class="stack"><li>React</li><li>TypeScript</li><li>Firebase</li><li>Web Worker</li></ul>
-          <a class="link" href="https://azaf3.github.io/primeiro-deploy/" target="_blank" rel="noopener">Abrir a plataforma</a>
-        </div>
-      </article>
+        <article class="card" id="igreja">
+          <div class="panel"><img src="img/igreja.jpg" alt="Tela inicial do app da Igreja Cristã Esperança" loading="lazy" width="1120" height="700"></div>
+          <div class="card-body">
+            <p class="kind">App de cuidado pastoral</p>
+            <h3>Igreja Cristã Esperança</h3>
+            <p class="desc">Acompanhamento de membros e visitantes, agenda da equipe, presença nos cultos, dízimos e pedidos de oração. Instalável no celular e preparado pra várias igrejas, cada uma vendo só os próprios dados.</p>
+            <ul class="stack"><li>React</li><li>TypeScript</li><li>Supabase</li><li>RLS</li><li>PWA</li></ul>
+            <a class="link" href="https://igrejacristaesperanca.com.br" target="_blank" rel="noopener">Abrir o app</a>
+          </div>
+        </article>
+        <article class="card" id="forninho">
+          <div class="panel"><img src="img/forninho.jpg" alt="Tela inicial do site do chá revelação Quem tá no forninho" loading="lazy" width="1120" height="700"></div>
+          <div class="card-body">
+            <p class="kind">Site de chá revelação com painel</p>
+            <h3>Quem tá no forninho?</h3>
+            <p class="desc">Contagem regressiva, confirmação de presença, palpite menina ou menino, lista de presentes com Pix e um painel com login pros organizadores.</p>
+            <ul class="stack"><li>HTML, CSS e JS</li><li>Supabase</li><li>Auth</li><li>Domínio próprio</li></ul>
+            <a class="link" href="https://quemtanoforninho.com.br" target="_blank" rel="noopener">Abrir o site</a>
+          </div>
+        </article>
+        <article class="card" id="caderno">
+          <div class="panel"><img src="img/caderno.jpg" alt="Tabela do Caderno de Preços comparando supermercados" loading="lazy" width="1120" height="700"></div>
+          <div class="card-body">
+            <p class="kind">Comparador de preços</p>
+            <h3>Caderno de Preços</h3>
+            <p class="desc">Tabela pra comparar preços entre supermercados enquanto se lê os encartes. Mostra onde cada produto está mais barato, guarda o histórico de preços e exporta tudo em CSV.</p>
+            <ul class="stack"><li>JavaScript</li><li>localStorage</li><li>Exportação CSV</li></ul>
+            <a class="link" href="https://github.com/Azaf3/barataomarket" target="_blank" rel="noopener">Ver o repositório</a>
+          </div>
+        </article>
+        <article class="card" id="pulpito">
+          <div class="panel"><img src="img/pulpito.jpg" alt="Página inicial do site do livro O Púlpito em Ruínas" loading="lazy" width="1120" height="700"></div>
+          <div class="card-body">
+            <p class="kind">Site de lançamento de livro</p>
+            <h3>O Púlpito em Ruínas</h3>
+            <p class="desc">Site de lançamento de livro pra um autor: apresentação da obra e do autor, formatos à venda, pedido com pagamento por Pix e painel com login pra acompanhar os pedidos e imprimir etiquetas de envio.</p>
+            <ul class="stack"><li>HTML, CSS e JS</li><li>Supabase</li><li>Pix</li><li>Domínio próprio</li></ul>
+            <a class="link" href="https://andersonrodriguess.com.br" target="_blank" rel="noopener">Abrir o site</a>
+          </div>
+        </article>
+        <article class="card" id="explicai">
+          <div class="panel"><img src="img/explicai.jpg" alt="Tela inicial do Explicaí com a lista de conceitos" loading="lazy" width="1120" height="700"></div>
+          <div class="card-body">
+            <p class="kind">Estudo de programação com IA</p>
+            <h3>Explicaí</h3>
+            <p class="desc">Você explica um conceito de programação com as suas palavras e a IA corrige em cima do seu texto: aponta o que ajustar, faz perguntas pra completar o raciocínio e monta um mapa do conceito.</p>
+            <ul class="stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>API do Gemini e do Claude</li><li>Vitest</li></ul>
+            <a class="link" href="https://azaf3.github.io/explicai/" target="_blank" rel="noopener">Abrir o Explicaí</a>
+          </div>
+        </article>
+        <article class="card" id="primeiro-deploy">
+          <div class="panel"><img src="img/primeiro-deploy.jpg" alt="Página inicial da plataforma Primeiro Deploy" loading="lazy" width="1120" height="700"></div>
+          <div class="card-body">
+            <p class="kind">Plataforma de ensino</p>
+            <h3>Primeiro Deploy</h3>
+            <p class="desc">Ensino de programação pra iniciantes: 20 aulas, exercícios de JavaScript corrigidos automaticamente num Web Worker isolado, progresso por usuário e certificado no final da trilha.</p>
+            <ul class="stack"><li>React</li><li>TypeScript</li><li>Firebase</li><li>Web Worker</li></ul>
+            <a class="link" href="https://azaf3.github.io/primeiro-deploy/" target="_blank" rel="noopener">Abrir a plataforma</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -546,7 +462,7 @@ h2{font-size:clamp(28px, 3.2vw, 40px); letter-spacing:0.08em;}
     const flash = hero.querySelector('.flash');
     const ctx = c.getContext('2d');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = 0, h = 0, parts = [], running = false, last = 0, nextBolt = 2500, bolt = null;
+    let w = 0, h = 0, parts = [], running = false, last = 0, nextBolt = Infinity, bolt = null;
     function size(){
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = hero.clientWidth; h = hero.clientHeight;
@@ -619,7 +535,7 @@ h2{font-size:clamp(28px, 3.2vw, 40px); letter-spacing:0.08em;}
     let group = [], idx = 0, lastFocus = null;
 
     document.querySelectorAll('.project, .card').forEach(g => {
-      const imgs = [...g.querySelectorAll('.browser img, .phone img, .thumbs img')];
+      const imgs = [...g.querySelectorAll('.shot-main img, .shot-phone img, .thumbs img, .card .panel img')];
       imgs.forEach((img, i) => {
         const target = img.closest('.thumbs a') || img;
         target.classList.add('zoomable');
