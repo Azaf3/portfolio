@@ -15,10 +15,10 @@ Meu portfólio: sites, sistemas e apps que estão em uso de verdade, com o probl
 
 Mais projetos, em cards com print de cada um:
 
-- **Explicaí:** estudo de programação com correção feita por IA
 - **Igreja Cristã Esperança:** app de cuidado pastoral (React, TypeScript, Supabase, PWA)
 - **Quem tá no forninho?:** site do chá revelação com painel dos organizadores
 - **Caderno de Preços:** comparador de preços entre supermercados
+- **Explicaí:** estudo de programação com correção feita por IA
 
 ## Stack
 
