@@ -9,6 +9,7 @@ Meu portfólio: sites, sistemas e apps que estão em uso de verdade, com o probl
 ## Projetos apresentados
 
 - **ABA Alimentos e Distribuição:** sistema de pedidos com frete por CEP, orçamento em PDF e envio pelo WhatsApp
+- **ABA Gestão:** sistema interno de financeiro, pedidos, contas a receber, estoque e cestas, com Supabase e modo offline
 - **Clínica Prevenire:** site institucional em React
 - **Instituto Evolutivo de Educação:** catálogo de cursos em React
 - **Acolhe+:** plataforma de saúde mental com app em React Native + Expo, versão web em React + TypeScript e API em Node.js
