@@ -557,8 +557,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
         <textarea id="r-msg" name="msg" rows="4" placeholder="Oi, Israel! Vi seu portfólio e queria conversar sobre uma vaga de front-end..."></textarea>
         <p class="err" id="r-err" role="alert"></p>
         <div class="chat-actions">
-          <button class="btn btn-primary" type="submit" data-via="whatsapp">Enviar pelo WhatsApp</button>
-          <button class="btn btn-ghost" type="submit" data-via="email">Enviar por e-mail</button>
+          <button class="btn btn-primary" type="submit">Enviar por e-mail</button>
         </div>
       </form>
     </div>
@@ -728,7 +727,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
     });
   })();
 
-  // Contato: relógio de Brasília, copiar e-mail e recado que abre o WhatsApp ou o e-mail já preenchido
+  // Contato: relógio de Brasília, copiar e-mail e recado que abre o e-mail já preenchido
   (function(){
     const hora = document.getElementById('hora');
     const tick = () => { hora.textContent = new Intl.DateTimeFormat('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'}).format(new Date()); };
@@ -746,8 +745,6 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
 
     const form = document.getElementById('recado');
     const nome = document.getElementById('r-nome'), msg = document.getElementById('r-msg'), err = document.getElementById('r-err');
-    let via = 'whatsapp';
-    form.querySelectorAll('[data-via]').forEach(b => b.addEventListener('click', () => { via = b.dataset.via; }));
     [nome, msg].forEach(el => el.addEventListener('input', () => { el.removeAttribute('aria-invalid'); err.textContent = ''; }));
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -758,11 +755,7 @@ h1,h2,h3{line-height:1.15; letter-spacing:-0.02em; font-weight:700;}
         msg.focus(); return;
       }
       const texto = (n ? 'Oi, Israel! Aqui é ' + n + '.\n\n' : '') + m;
-      if(via === 'email'){
-        window.location.href = 'mailto:azaf3.dev@gmail.com?subject=' + encodeURIComponent('Contato pelo portfólio' + (n ? ' - ' + n : '')) + '&body=' + encodeURIComponent(texto);
-      } else {
-        window.open('https://wa.me/5561986239797?text=' + encodeURIComponent(texto), '_blank', 'noopener');
-      }
+      window.location.href = 'mailto:azaf3.dev@gmail.com?subject=' + encodeURIComponent('Contato pelo portfólio' + (n ? ' - ' + n : '')) + '&body=' + encodeURIComponent(texto);
     });
   })();
 </script>
