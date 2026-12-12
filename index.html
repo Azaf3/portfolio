@@ -318,6 +318,45 @@ img{display:block; max-width:100%;}
 .card .stack{margin-bottom:20px;}
 .card .svc-link{margin-top:auto; align-self:flex-start;}
 
+/* ---------- GALERIA (LIGHTBOX) ---------- */
+.zoomable{cursor:zoom-in;}
+.lb{
+  position:fixed; inset:0; z-index:100;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(4,5,9,0.92);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  opacity:0; visibility:hidden; transition:opacity 0.25s, visibility 0.25s;
+}
+.lb.open{opacity:1; visibility:visible;}
+.lb-figure{display:flex; flex-direction:column; align-items:center; gap:14px; max-width:92vw; margin:0;}
+.lb-img{
+  max-width:min(92vw, 1400px); max-height:80vh; width:auto; height:auto;
+  border-radius:12px; border:1px solid var(--line);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,0.8);
+  transition:opacity 0.2s;
+}
+.lb-cap{font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--text-mute); text-align:center; max-width:640px; padding:0 16px;}
+.lb-cap b{color:var(--cyan); font-weight:500; margin-right:8px;}
+.lb-btn{
+  position:absolute; display:flex; align-items:center; justify-content:center;
+  width:48px; height:48px; border-radius:50%;
+  border:1px solid var(--line); background:var(--glass-strong); color:var(--text);
+  font-size:22px; line-height:1; cursor:pointer;
+  transition:background 0.2s, border-color 0.2s;
+}
+.lb-btn:hover{background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.3);}
+.lb-prev{left:24px; top:50%; transform:translateY(-50%);}
+.lb-next{right:24px; top:50%; transform:translateY(-50%);}
+.lb-close{right:24px; top:24px;}
+.lb.single .lb-prev, .lb.single .lb-next{display:none;}
+@media (max-width:640px){
+  .lb-prev, .lb-next{top:auto; bottom:22px; transform:none;}
+  .lb-prev{left:calc(50% - 60px);}
+  .lb-next{right:calc(50% - 60px);}
+  .lb-close{right:14px; top:14px;}
+  .lb-img{max-height:70vh;}
+}
+
 /* ---------- FOOTER ---------- */
 .contact{padding:110px 0 64px; background:linear-gradient(180deg, rgba(6,7,12,0) 0%, rgba(6,7,12,0.4) 100%); position:relative; overflow:hidden;}
 .contact::before{
@@ -619,6 +658,16 @@ img{display:block; max-width:100%;}
   </div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeria de imagens" hidden>
+  <button class="lb-btn lb-close" type="button" aria-label="Fechar">✕</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Imagem anterior">‹</button>
+  <figure class="lb-figure">
+    <img class="lb-img" alt="">
+    <figcaption class="lb-cap"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" type="button" aria-label="Próxima imagem">›</button>
+</div>
+
 <script>
   const els = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries)=>{
@@ -627,6 +676,81 @@ img{display:block; max-width:100%;}
     });
   }, {threshold:0.14});
   els.forEach(el=>io.observe(el));
+  // Galeria: cada projeto vira um grupo de imagens que abre no próprio site
+  (function(){
+    const lb = document.getElementById('lb');
+    const lbImg = lb.querySelector('.lb-img');
+    const lbCap = lb.querySelector('.lb-cap');
+    const btnPrev = lb.querySelector('.lb-prev');
+    const btnNext = lb.querySelector('.lb-next');
+    const btnClose = lb.querySelector('.lb-close');
+    let group = [], idx = 0, lastFocus = null;
+
+    const groups = document.querySelectorAll('.service, .card');
+    groups.forEach(g => {
+      const imgs = [...g.querySelectorAll('.browser img, .phone img, .thumbs img, .shot img')];
+      imgs.forEach((img, i) => {
+        const target = img.closest('.thumbs a') || img;
+        target.classList.add('zoomable');
+        if(target === img){ img.tabIndex = 0; img.setAttribute('role','button'); }
+        const open = e => { e.preventDefault(); show(imgs, i); };
+        target.addEventListener('click', open);
+        target.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') open(e); });
+      });
+    });
+
+    function render(){
+      const img = group[idx];
+      lbImg.style.opacity = 0;
+      lbImg.onload = () => { lbImg.style.opacity = 1; };
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      const total = group.length;
+      lbCap.innerHTML = (total > 1 ? '<b>' + (idx + 1) + ' / ' + total + '</b>' : '');
+      lbCap.appendChild(document.createTextNode(img.alt || ''));
+      lb.classList.toggle('single', total < 2);
+    }
+    function show(imgs, i){
+      group = imgs; idx = i; lastFocus = document.activeElement;
+      lb.hidden = false;
+      requestAnimationFrame(() => lb.classList.add('open'));
+      document.body.style.overflow = 'hidden';
+      render();
+      btnClose.focus();
+    }
+    function close(){
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(() => { lb.hidden = true; lbImg.removeAttribute('src'); }, 250);
+      if(lastFocus) lastFocus.focus();
+    }
+    function go(step){
+      if(group.length < 2) return;
+      idx = (idx + step + group.length) % group.length;
+      render();
+    }
+
+    btnPrev.addEventListener('click', () => go(-1));
+    btnNext.addEventListener('click', () => go(1));
+    btnClose.addEventListener('click', close);
+    lb.addEventListener('click', e => { if(e.target === lb || e.target.classList.contains('lb-figure')) close(); });
+    document.addEventListener('keydown', e => {
+      if(lb.hidden) return;
+      if(e.key === 'Escape') close();
+      else if(e.key === 'ArrowLeft') go(-1);
+      else if(e.key === 'ArrowRight') go(1);
+    });
+
+    // arrastar pro lado no celular
+    let x0 = null;
+    lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', e => {
+      if(x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if(Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+      x0 = null;
+    });
+  })();
 </script>
 
 </body>
