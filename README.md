@@ -8,6 +8,7 @@ Meu portfólio: sites, sistemas e apps que estão em uso de verdade, com o probl
 
 ## Projetos apresentados
 
+- **Precifica 2027:** simulador de preços da Reforma Tributária (CBS e IBS) a partir das notas fiscais, com IA e Supabase
 - **ABA Alimentos e Distribuição:** sistema de pedidos com frete por CEP, orçamento em PDF e envio pelo WhatsApp
 - **ABA Gestão:** sistema interno de financeiro, pedidos, contas a receber, estoque e cestas, com Supabase e modo offline
 - **Clínica Prevenire:** site institucional em React
